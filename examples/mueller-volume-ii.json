@@ -1,0 +1,266 @@
+{
+  "Event": {
+    "uuid": "d0f10887-dab3-576f-9122-43a92a3cd544",
+    "Attribute": [
+      {
+        "uuid": "102353f4-d2c1-532e-96af-9fab81f53917",
+        "type": "text",
+        "value": "Vol. II, pp. 1–2 (paraphrase). The Office explains why it chose not to make a traditional prosecutorial judgment.",
+        "category": "Other",
+        "to_ids": false,
+        "distribution": "5",
+        "disable_correlation": true
+      },
+      {
+        "uuid": "e0dfe555-aea5-5661-808d-e4011e057bcf",
+        "type": "text",
+        "value": "Vol. II, p. 182 (paraphrase). The Office draws no ultimate conclusion and states that the report does not exonerate the President.",
+        "category": "Other",
+        "to_ids": false,
+        "distribution": "5",
+        "disable_correlation": true
+      }
+    ],
+    "Object": [
+      {
+        "name": "investigative-finding",
+        "meta-category": "misc",
+        "template_uuid": "b4138df0-b955-4591-a772-5d5f2cd2911a",
+        "description": "One attributed conclusion in an investigation, with the proposition, applicable standard and source location. Use intelligence-judgment for the reviewing analyst’s own assessment.",
+        "template_version": "1",
+        "uuid": "3b95a790-99e4-5456-b795-38c4533350f9",
+        "Attribute": [
+          {
+            "uuid": "37aec37d-0546-5663-aa88-8e859e985eef",
+            "object_relation": "authority",
+            "value": "US Department of Justice, Special Counsel’s Office",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "e79c3112-e6d5-591e-9f78-d2a41d72ed2e",
+            "object_relation": "as-of",
+            "value": "2019-03",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "28c32a42-26ae-5da9-a097-a1d148083212",
+            "object_relation": "proposition",
+            "value": "The President committed obstruction of justice in connection with Russia-related investigations.",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "3bf03cb7-2d43-543e-891b-cab4d51e0413",
+            "Tag": [
+              {
+                "name": "investigative-assessment:conclusion=\"no-determination\""
+              }
+            ],
+            "object_relation": "finding",
+            "value": "The Office drew no ultimate conclusion on the President’s conduct. It neither concluded that the President committed a crime nor exonerated him.",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "6aa97b51-42f4-5dfe-aad4-bd9aafbe7e27",
+            "object_relation": "basis",
+            "value": "The Office declined to make a traditional prosecutorial judgment. It explained its reliance on the Office of Legal Counsel opinion on a sitting President and the fairness concerns it considered (Vol. II, pp. 1–2).",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "3386829f-78f5-5884-9e78-f31351379b72",
+            "object_relation": "locator",
+            "value": "Mueller report (March 2019), Vol. II, p. 182. https://www.justice.gov/archives/sco/file/1373816/dl?inline=#page=394",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0"
+      },
+      {
+        "name": "intelligence-judgment",
+        "meta-category": "misc",
+        "template_uuid": "79562e38-cc69-4580-a382-16f5c8d157c8",
+        "description": "One analyst-authored intelligence judgment with a confidence level, rationale and alternatives. Object and Analyst Relationships can link it to supporting or contrary evidence.",
+        "template_version": "1",
+        "uuid": "88a6da7c-65c6-5a6e-aa44-dbd6dd87d7bf",
+        "ObjectReference": [
+          {
+            "uuid": "4bf60be1-4a34-5a80-8098-8fd9ebe0c41d",
+            "object_uuid": "88a6da7c-65c6-5a6e-aa44-dbd6dd87d7bf",
+            "referenced_uuid": "3b95a790-99e4-5456-b795-38c4533350f9",
+            "relationship_type": "cites"
+          }
+        ],
+        "Attribute": [
+          {
+            "uuid": "93b9aba7-5fc6-5080-bd3a-747ce286c727",
+            "object_relation": "title",
+            "value": "Can the conclusion be summarised as exoneration?",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "ac4959d9-92a6-59b1-aa03-afa64235c3e3",
+            "object_relation": "judgment",
+            "value": "No. The conclusion expressly leaves the question open. The introduction explains that decision. Both passages come from a single investigation.",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0"
+      },
+      {
+        "name": "evidence-use",
+        "meta-category": "misc",
+        "template_uuid": "ce2469bf-d7e7-52d3-a567-efec4a511882",
+        "description": "One analyst assessment of one source passage for one judgment. Link the judgment with describes, the passage or report with references and known original material with based-on.",
+        "template_version": "1",
+        "uuid": "708ad0ad-305e-59be-ac07-6c4158fd69f1",
+        "ObjectReference": [
+          {
+            "uuid": "79b1f862-6635-5c37-a287-d5b4eb501330",
+            "object_uuid": "708ad0ad-305e-59be-ac07-6c4158fd69f1",
+            "referenced_uuid": "88a6da7c-65c6-5a6e-aa44-dbd6dd87d7bf",
+            "relationship_type": "describes"
+          },
+          {
+            "uuid": "b731f8dd-199d-545f-9f30-5f8b13a48f9a",
+            "object_uuid": "708ad0ad-305e-59be-ac07-6c4158fd69f1",
+            "referenced_uuid": "102353f4-d2c1-532e-96af-9fab81f53917",
+            "relationship_type": "references"
+          }
+        ],
+        "Attribute": [
+          {
+            "uuid": "34a066f6-d686-5763-bcfd-207757d4db50",
+            "object_relation": "locator",
+            "value": "Mueller report (March 2019), Vol. II, pp. 1–2. https://www.justice.gov/archives/sco/file/1373816/dl?inline=#page=213",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "7cd1b0c5-afb7-5635-9be6-faaf0c5af388",
+            "object_relation": "contribution",
+            "value": "context",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "b8b252c3-cd92-56a8-9a42-c91205fce3a4",
+            "object_relation": "dependence",
+            "value": "shared-origin",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "7e0bdb35-4ac6-5ad3-89b6-b7890a3ecd58",
+            "object_relation": "rationale",
+            "value": "Pages 1–2 explain the approach taken by the same Office that wrote the conclusion on page 182.",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0"
+      },
+      {
+        "name": "evidence-use",
+        "meta-category": "misc",
+        "template_uuid": "ce2469bf-d7e7-52d3-a567-efec4a511882",
+        "description": "One analyst assessment of one source passage for one judgment. Link the judgment with describes, the passage or report with references and known original material with based-on.",
+        "template_version": "1",
+        "uuid": "7b4cfd72-f1a7-5e30-ab3e-00825ccf26cc",
+        "ObjectReference": [
+          {
+            "uuid": "9885c26c-ea0d-5a39-a8dc-9a75ecc67e6b",
+            "object_uuid": "7b4cfd72-f1a7-5e30-ab3e-00825ccf26cc",
+            "referenced_uuid": "88a6da7c-65c6-5a6e-aa44-dbd6dd87d7bf",
+            "relationship_type": "describes"
+          },
+          {
+            "uuid": "76cbaefe-65e0-5c59-87bf-4fcd04d7a82a",
+            "object_uuid": "7b4cfd72-f1a7-5e30-ab3e-00825ccf26cc",
+            "referenced_uuid": "e0dfe555-aea5-5661-808d-e4011e057bcf",
+            "relationship_type": "references"
+          }
+        ],
+        "Attribute": [
+          {
+            "uuid": "2204c614-eff9-5cea-b55f-de310be70bfe",
+            "object_relation": "locator",
+            "value": "Mueller report (March 2019), Vol. II, p. 182. https://www.justice.gov/archives/sco/file/1373816/dl?inline=#page=394",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "b12ad2cd-0328-57de-bcfd-0d93f8872863",
+            "object_relation": "contribution",
+            "value": "support",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "ef18b0ba-3594-57b1-aac3-4cbcaaf048a3",
+            "object_relation": "dependence",
+            "value": "shared-origin",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "71477fae-b2ba-5d56-8457-9327cc06a644",
+            "object_relation": "rationale",
+            "value": "Page 182 directly addresses the proposed summary. It shares an institutional source with the introduction on pages 1–2.",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0"
+      }
+    ],
+    "info": "Training | Mueller report, Vol. II | When the Office leaves a question undecided",
+    "distribution": "0",
+    "threat_level_id": "4",
+    "analysis": "1",
+    "published": false,
+    "date": "2026-12-22"
+  }
+}

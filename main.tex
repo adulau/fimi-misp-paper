@@ -1,4 +1,4 @@
-% Standalone pdfLaTeX source. Copyright 2026 Alexandre Dulaunoy.
+% pdfLaTeX source with finding cards in screenshots/. Copyright 2026 Alexandre Dulaunoy.
 % SPDX-License-Identifier: CC-BY-4.0
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
@@ -9,7 +9,7 @@
 \usepackage{microtype}
 \usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt,headsep=9mm]{geometry}
 \usepackage{booktabs,tabularx,array,enumitem,titlesec,fancyhdr}
-\usepackage{tikz}
+\usepackage{graphicx,tikz}
 \usetikzlibrary{arrows.meta}
 \usepackage{xurl,hyperref}
 \definecolor{ink}{HTML}{182D40}
@@ -64,14 +64,14 @@
 {\color{sea}\hrule height 1pt}
 \medskip
 \begin{abstract}
-Two reports can document the circulation of a notice while drawing on a single observation of its contents. An analyst who discovers this dependence must be able to correct the assessment and explain what remains supported. We examine how the open MISP information-sharing platform represents that reasoning in investigations of foreign information manipulation and interference (FIMI) and disinformation. We map European External Action Service guidance to MISP records, follow a synthetic public-service notice through review, and test whether a recipient can reconstruct the correction. A second case uses the Mueller report to distinguish a message about a rally, the Special Counsel's findings and the reviewing analyst's interpretation. Object templates preserve the sources and standards applied to each proposition. Taxonomies make the conclusions searchable. In a controlled software comparison, one exchange path returned all three expected relationships with the wrong source. With changes to both the client and the STIX converter, the recipient recovered all three typed links and the target of dissent. The converter change remains under review. The exercise identifies a practical boundary of extensibility. A community can introduce new analytical distinctions through shared definitions, while reliable exchange requires testing what each reader receives.\end{abstract}
+Two reports can document the circulation of a notice while drawing on a single observation of its contents. An analyst who discovers this dependence must be able to correct the assessment and explain what remains supported. We examine how the open MISP information-sharing platform represents that reasoning in investigations of foreign information manipulation and interference (FIMI) and disinformation. We map European External Action Service guidance to MISP records, follow a synthetic public-service notice through review, and test whether a recipient can reconstruct the correction. A second case uses the Mueller report to distinguish a message about a rally, the Special Counsel's findings and the reviewing analyst's interpretation. A live MISP test checks the retrieval of three conclusions across both volumes. Object templates preserve the sources and standards applied to each proposition. Taxonomies make the conclusions searchable. In a controlled software comparison, one exchange path returned all three expected relationships with the wrong source. With changes to both the client and the STIX converter, the recipient recovered all three typed links and the target of dissent. The converter change remains under review. The exercise identifies a practical boundary of extensibility. A community can introduce new analytical distinctions through shared definitions, while reliable exchange requires testing what each reader receives.\end{abstract}
 \smallskip
 \section{What can the next analyst conclude?}
 At 09:35 a duty analyst reads two accounts of a water shutdown notice. At 10:05 the reporting desks disclose that they used the same archived page. Should the analyst retract the warning, revise the source count, or do both? The answer depends on which proposition the evidence supports. A capture can establish what appeared. Establishing who issued it and whether a shutdown is scheduled requires different checks.
 
 Gouliev and Spillane's mapping review of 30 sources covering 24 instruments identifies a gap between sharing information and consistently assessing evidence across campaigns~\cite{review}. We ask whether another analyst can recover the sources, limitations, dissent and revision of a judgment after exchange.
 
-We use the MISP Book's fictional Lydora exercise~\cite{book} to examine three tasks. First, distinguish a reported observation from an inference. Second, introduce framework-specific concepts without redesigning every investigation. Third, check whether the corrected judgment still points to the right records. The Mueller report supplies a second example of how to encode investigative findings. We review specifications and implementation changes through 22 December 2026 and use only Lydora in the software experiment. The experiment measures representation and transfer fidelity. The accuracy of human decisions remains an empirical question.
+We use the MISP Book's fictional Lydora exercise~\cite{book} to examine three tasks. First, distinguish a reported observation from an inference. Second, introduce framework-specific concepts without redesigning every investigation. Third, check whether the corrected judgment still points to the right records. The Mueller report supplies a second example of how to encode investigative findings. We review specifications and implementation changes through 22 December 2026 and test the Mueller examples on a live instance. Only Lydora enters the STIX exchange experiment. The experiment measures representation and transfer fidelity. The accuracy of human decisions remains an empirical question.
 
 \subsection{Provenance and evidential weight}
 The W3C provenance model provides a vocabulary for entities, activities, agents and derivation~\cite{prov}. Two publications can be distinct entities with the same ancestor. That ancestry matters differently for a claim about circulation and a claim about independent verification. Our unit of analysis is therefore a source's contribution to a specified judgment at a given time.
@@ -246,6 +246,28 @@ The sender could have noticed a public post after publication. The message alone
 In the \href{https://github.com/adulau/fimi-misp-paper/blob/982a5122508dc7527bb7a1b56bf1d03a72bb669b/examples/mueller-ira.json}{companion MISP Event}, follow the three \code{cites} links from J1. Filtering the finding Attributes for \code{established} should return F1 alone. F2 records that the investigation fell short of its stated test. Coding it as \code{refuted} would assert that the Office established the opposite.
 
 \newpage
+\subsection{When the authority leaves a question undecided}
+A source can apply a test and find that the evidence falls short, or it can expressly decline to reach an ultimate conclusion. A \href{https://github.com/adulau/fimi-misp-paper/blob/ff66ee17750ee02a077f9489a13e7555f958eeca/examples/mueller-volume-ii.json}{second training Event} illustrates the distinction using Volume~II. The cards in Figure~3 show how a reader can retrieve each conclusion separately~\cite{doj,tax}.
+
+\newcommand{\findingcard}[3]{%
+\noindent\begin{minipage}[c]{.535\linewidth}%
+\includegraphics[width=\linewidth]{screenshots/#1.png}%
+\end{minipage}\hfill
+\begin{minipage}[c]{.435\linewidth}%
+\raggedright\small\labeltext{#2}\par\smallskip #3%
+\end{minipage}\par}
+\findingcard{f1}{F1\enspace Interference}{Volume~I, p.~35. The Office found interference through the IRA social media campaign established. Read the finding with the proposition it qualifies.}
+\findingcard{f2}{F2\enspace Coordination}{Volume~I, p.~2. The Office applied its agreement test and did not establish coordination. This outcome leaves open the possibility of relevant evidence.}
+\findingcard{f3}{F3\enspace An undecided question}{Volume~II, pp.~1--2, 182. The Office declined to make a traditional prosecutorial judgment. It drew no ultimate conclusion about obstruction of justice and expressly declined to exonerate the President.}
+\tcaption{Figure 3.}{Finding Attributes in MISP 3.0.1, captured from a read-only account. Relative times refer to the training import. Each card shows an exercise paraphrase of the report.}
+
+\lead{J2. Check the proposed summary.}
+Would a summary describing the report as exoneration be accurate? The final passage rules out that reading. Two \code{evidence-use} Objects describe J2. One references the introduction as context. The other references the conclusion as support. Both carry \code{shared-origin} because the same Office produced both passages in one report.
+
+\lead{Live test.}
+We imported both unpublished, organisation-only Events into an isolated \href{https://github.com/MISP/MISP/tree/180fb7beb8811fe1b79a8db3b749197e2832c5c9}{MISP 3.0.1 instance}. A read-only user in the same organisation retrieved all eight Objects, 40 Attributes and eight Object References through both the Event view and JSON Event search. Exact Attribute tag searches returned one finding for each label shown above and none for \code{refuted}. This test covers local retrieval. It does not measure transfer between organisations.
+
+\newpage
 \section{Can the recipient reconstruct the correction?}
 We used the MISP Book's \code{lydora-analyst-data.json}~\cite{book}, the compact graph in Figure~1. Each Relationship appears in an Event-level list with explicit source type and UUID. All three originate on N2. To satisfy converter input conventions we added a fictional organisation, empty Object, Tag and Galaxy lists and Attribute timestamps copied from the Event. These additions supply no evidence.
 
@@ -314,7 +336,7 @@ Begin with an unpublished, organisation-only Event. Keep publication URLs out of
 A handover can legitimately be incomplete. Where permitted, explain that the recipient cannot inspect a source and qualify the assessment accordingly. If even the existence of a source is sensitive, use an approved summary or withhold the judgment. Never create an apparently independent public source merely to replace a restricted one.
 
 \subsection{Limits and evaluation}
-The Mueller example illustrates how to encode a public source. We do not independently assess the Office's evidence or draw a new conclusion about the election. The Lydora fixture contains one correction, two source Attributes and a single dissent. It cannot evaluate competing revisions, cross-event access, translation quality, source independence in the field or the validity of an attribution. The reported counts are deterministic checks on one graph. They do not estimate a failure rate. The exercise also leaves open how much extra documentation analysts can sustain.
+The Mueller examples illustrate how to encode a public source. We do not independently assess the Office's evidence or draw a new conclusion about the election. The Lydora fixture contains one correction, two source Attributes and a single dissent. It cannot evaluate competing revisions, cross-event access, translation quality, source independence in the field or the validity of an attribution. The reported counts are deterministic checks on one graph. They do not estimate a failure rate. The exercise also leaves open how much extra documentation analysts can sustain.
 
 A field evaluation could give independent teams the same cases with repeated reporting, disputed origins and restricted sources. Compare ordinary narrative handovers with the structured workflow. Measure correct recovery of the current judgment, provenance and dissent, erroneous claims of independence, completion time and unintended disclosure. Report disagreements separately for ambiguous cases.
 
@@ -358,7 +380,7 @@ The important correction in Lydora is small. Two publications still exist, but t
 
 \bibitem{disarm} DISARM Foundation. \href{https://github.com/DISARMFoundation/DISARMframeworks/blob/f1ac3b04ee17388d9ccc1ada5ad4ed1160f01fe0/generated_pages/techniques/T0099.003.md}{DISARM Frameworks, T0099.003, Impersonate Existing Organisation}. Definition at revision \code{f1ac3b0}.
 
-\bibitem{doj} R. S. Mueller III. \href{https://www.justice.gov/archives/sco/file/1373816/dl?inline=}{\emph{Report on the Investigation into Russian Interference in the 2016 Presidential Election}}. US Department of Justice, vol.~I, pp.~2, 14--50, March 2019.
+\bibitem{doj} R. S. Mueller III. \href{https://www.justice.gov/archives/sco/file/1373816/dl?inline=}{\emph{Report on the Investigation into Russian Interference in the 2016 Presidential Election}}. US Department of Justice, vol.~I, pp.~2, 14--50, and vol.~II, pp.~1--2, 182, March 2019.
 
 \bibitem{client} MISP Project. PyMISP \gh{PyMISP}{1533}. Preserve the source of a flattened Relationship. Tested revision \rev{PyMISP}{5ec0d3bf6e63ac433b159b38f0a2fddf55a85727}{5ec0d3b}, 2026.
 
