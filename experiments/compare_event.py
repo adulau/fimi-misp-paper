@@ -45,7 +45,11 @@ def records(data):
         add(obj, "Object", obj["name"], obj["template_uuid"], str(obj["template_version"]))
         attributes(obj)
         for ref in obj.get("ObjectReference", []):
-            add(ref, "ObjectReference", obj["uuid"], ref["object_uuid"],
+            # PyMISP writes object_uuid. The tested MISP server returns source_uuid.
+            sources = {ref[k] for k in ("object_uuid", "source_uuid") if k in ref}
+            if sources != {obj["uuid"]}:
+                raise ValueError(f"Missing or inconsistent source on {ref['uuid']}")
+            add(ref, "ObjectReference", obj["uuid"],
                 ref["relationship_type"], ref["referenced_uuid"])
     return result
 

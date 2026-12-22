@@ -2,13 +2,15 @@
 
 **Alexandre Dulaunoy** · CIRCL, Luxembourg
 
-© 2026 Alexandre Dulaunoy. The manuscript, its original figures and the worked example are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). See [LICENSE](LICENSE) for the legal text. The licence does not alter the rights attached to cited third-party material.
+© 2026 Alexandre Dulaunoy. The manuscript, its original figures and the worked examples are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). See [LICENSE](LICENSE) for the legal text. The licence does not alter the rights attached to cited third-party material.
 
 This preprint follows the fictional Lydora water notice from a duty desk's first assessment through correction and handover. The paper maps EEAS questions to MISP records and tests whether another reader can identify the evidence for the correction and the subject of a reviewer's dissent.
 
-The [manuscript](main.tex) distinguishes library definitions, deployed features and open changes as of 22 December 2026. Its software experiment uses public synthetic data. No MISP instance or private material is needed.
+The [manuscript](main.tex) distinguishes library definitions, deployed features and open changes as of 22 December 2026. The Lydora exchange experiment uses synthetic data and runs without a MISP server. The Mueller exercises use public report passages and can be imported into a private training instance.
 
-## Explore the Mueller report example
+## Explore the Mueller report examples
+
+### Volume I and the distinction between interference and coordination
 
 [Download the MISP Event](examples/mueller-ira.json) for section 7. It illustrates how to record the conclusions of an investigation and an analyst’s interpretation separately. The source is the [US Special Counsel’s report, Volume I](https://www.justice.gov/archives/sco/file/1373816/dl?inline=). The Event contains paraphrases from the public record. The original message was not independently obtained.
 
@@ -23,16 +25,55 @@ Use an isolated training instance with the [object templates](https://github.com
 
 Follow J1’s three `cites` Object References. All three lead to material in the same report. Filtering individual finding Attributes for the exact `established` tag should return only F1. The Mueller exercise is separate from the synthetic Lydora exchange experiment.
 
+### Volume II and an undecided question
+
+[Download the second training Event](examples/mueller-volume-ii.json). In [Volume II, pp. 1–2](https://www.justice.gov/archives/sco/file/1373816/dl?inline=#page=213), the Office explains why it declined to make a traditional prosecutorial judgment about the President’s conduct. The [conclusion on p. 182](https://www.justice.gov/archives/sco/file/1373816/dl?inline=#page=394) draws no ultimate conclusion and expressly declines to exonerate him. This Event records how the Office reported that decision in March 2019. It makes no independent legal finding.
+
+1. Open the investigative finding (F3). Its `finding` Attribute carries `investigative-assessment:conclusion="no-determination"`. Compare F2 in the first Event, where the Office applied its agreement test and did not establish coordination.
+2. Open the intelligence judgment (J2). It asks whether a summary can fairly describe the report as exoneration. Follow its `cites` reference to F3.
+3. Inspect the two `evidence-use` Objects. Each `describes` J2 and `references` a passage recorded as a text Attribute. The introduction supplies context and the conclusion directly supports the reading. Both uses mark `shared-origin`. Counting two links as independent corroboration would double-count the report.
+
+### Live results on 22 December 2026
+
+[Open the screenshot walkthrough](screenshots/README.md) to see all four Objects in each exercise.
+
+![The MISP Objects tab showing the three outgoing citations from the reviewing analyst’s judgment](screenshots/citations.png)
+
+A site administrator imported the two files through `POST /events/add` on an isolated [MISP 3.0.1 development snapshot](https://github.com/MISP/MISP/tree/180fb7beb8811fe1b79a8db3b749197e2832c5c9) with PHP 8.4.29, MariaDB 11.4.14 and Redis 7.4.12. We loaded the object and taxonomy library revisions linked above. A separate Read Only account in the same organisation retrieved each Event through `GET /events/view/{uuid}` and `POST /events/restSearch` with JSON output and an Event ID filter. The checked fields matched both responses.
+
+| Event | Objects | Attributes including Object fields | Directed Object References | Tags on Attributes |
+| --- | ---: | ---: | ---: | ---: |
+| Volume I | 4 | 22 | 3 | 4 |
+| Volume II | 4 | 18 | 5 | 1 |
+
+All 40 Attributes had IDS use and correlation disabled. Searches through `POST /attributes/restSearch`, scoped to each Event with the full conclusion tag, returned only F1 for `established`, F2 for `not-established` and F3 for `no-determination`. Neither Event returned a match for `refuted`. Searching the title or matching a substring of the conclusion would be a different test.
+
+Two implementation details matter for reproduction.
+
+- The source files use `object_uuid` for the originating Object. The server returned `source_uuid`. The checker requires either spelling to identify the enclosing Object and rejects inconsistent sources.
+- The catalogue update on this build skipped the Attribute-only namespaces, although tags imported with the Events were visible and searchable. See [MISP #11441](https://github.com/MISP/MISP/pull/11441). The test covers local retrieval of imported records. It makes no claim about tag discovery on other builds or synchronisation across organisations.
+
+### Check a local import
+
+Import each Event once on a private training instance. As a read-only user in the same organisation, open each Event and export it separately in MISP JSON with Objects, Object References and Attribute tags included. Compare the downloaded files locally with Python 3.
+
+~~~sh
+python3 experiments/compare_event.py examples/mueller-ira.json /path/to/volume-i-export.json
+python3 experiments/compare_event.py examples/mueller-volume-ii.json /path/to/volume-ii-export.json
+~~~
+
+The checker accepts a single Event from the JSON view or an Events REST search. It compares identifiers, Event title, date, distribution and publication, object templates, Attribute parents, relations, types, values, tags and IDS and correlation flags, and directed references. Local database IDs and row order may differ. It does not check every metadata field or other MISP formats.
+
 ## Build the paper
 
-Use pdfLaTeX with a full TeX Live installation and latexmk. The manuscript contains its figure, tables and references. No shell escape, external images or bibliography processor are needed.
+Use pdfLaTeX with a full TeX Live installation and latexmk. The manuscript uses three local PNG screenshots in Figure 3. All other figures, tables and references are in the LaTeX source. No shell escape or external bibliography processor is needed.
 
 ~~~sh
 make pdf
 make arxiv
 ~~~
 
-The outputs are `build/main.pdf` and `build/fimi-misp-arxiv.tar.gz`. The archive contains only `main.tex`. Two passes of `pdflatex main.tex` also work in a clean directory.
+The outputs are `build/main.pdf` and `build/fimi-misp-arxiv.tar.gz`. The archive includes `main.tex` and the three required PNG files under `screenshots/`. After extraction in a clean directory, two passes of `pdflatex main.tex` rebuild the paper.
 
 ## Reproduce Table 4
 
