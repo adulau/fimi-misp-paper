@@ -1,0 +1,297 @@
+{
+  "Event": {
+    "uuid": "7fc6aace-a27b-502b-acc1-d0978c2605e0",
+    "Object": [
+      {
+        "name": "investigative-statement",
+        "meta-category": "misc",
+        "template_uuid": "aa765bb7-959a-4395-83fb-cfbfe64c290e",
+        "description": "One attributed account or response to a question, preserving its source, wording and timing separately from any finding about its accuracy.",
+        "template_version": "1",
+        "uuid": "af50688b-c219-5cb1-83da-328da862359f",
+        "Attribute": [
+          {
+            "uuid": "b8aa7290-7a01-50c5-a9f8-37bd62fdf780",
+            "object_relation": "speaker",
+            "value": "“Matt Skiber” (Facebook persona attributed to the Internet Research Agency by the Special Counsel)",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "e1a4cc34-9063-5608-9ad1-9ddb10891752",
+            "object_relation": "record-form",
+            "value": "correspondence",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "d8d439c4-29ec-5e34-9c76-3fa18b0d35bb",
+            "object_relation": "statement-time",
+            "value": "2016-08-23",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "3dbbc7e0-84a4-5f2f-9860-c457c284a38e",
+            "object_relation": "statement",
+            "value": "Paraphrase of the message reproduced in the report. The sender celebrated a post by Donald Trump about the Miami event.",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "ff39e7c2-0971-5ab4-a2c7-007b777f0023",
+            "object_relation": "locator",
+            "value": "Mueller report (March 2019), Vol. I, p. 34, text accompanying footnote 105. https://www.justice.gov/archives/sco/file/1373816/dl?inline=#page=42",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "086390ca-f8ed-5ea2-85b0-317912c5c1a8",
+            "object_relation": "limitations",
+            "value": "The source reviewed is the report. The underlying Facebook message was not obtained independently. The persona name does not identify an individual operator.",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0"
+      },
+      {
+        "name": "investigative-finding",
+        "meta-category": "misc",
+        "template_uuid": "b4138df0-b955-4591-a772-5d5f2cd2911a",
+        "description": "One attributed conclusion in an investigation, with the proposition, applicable standard and source location. Use intelligence-judgment for the reviewing analyst’s own assessment.",
+        "template_version": "1",
+        "uuid": "bf01e521-a6eb-5d4b-88ab-8ef4803519de",
+        "Attribute": [
+          {
+            "uuid": "db3772e8-835b-52c9-8178-7017aab0bf09",
+            "object_relation": "authority",
+            "value": "US Department of Justice, Special Counsel’s Office",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "f4d7fe3c-2e02-55dd-9aa5-b52afb68393f",
+            "object_relation": "as-of",
+            "value": "2019-03",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "50935f56-0e2c-527c-8f5b-7882021aa826",
+            "object_relation": "proposition",
+            "value": "Russia interfered in the 2016 US presidential election through the Internet Research Agency (IRA) social media campaign.",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "862eb5c0-027e-57c6-bf6d-46e3554cbb19",
+            "Tag": [
+              {
+                "name": "investigative-assessment:conclusion=\"established\""
+              }
+            ],
+            "object_relation": "finding",
+            "value": "The Office found this form of interference established.",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "ecbb5570-1a29-52da-a1de-38fbe01c853b",
+            "object_relation": "standard",
+            "value": "The Office uses established for conclusions it could reach with confidence on substantial, credible evidence (Vol. I, p. 2).",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "5426d2b2-28ec-553b-a29a-a1acdb67ba1f",
+            "object_relation": "locator",
+            "value": "Mueller report (March 2019), Vol. I, p. 35, concluding paragraph of Section II. https://www.justice.gov/archives/sco/file/1373816/dl?inline=#page=43",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0"
+      },
+      {
+        "name": "investigative-finding",
+        "meta-category": "misc",
+        "template_uuid": "b4138df0-b955-4591-a772-5d5f2cd2911a",
+        "description": "One attributed conclusion in an investigation, with the proposition, applicable standard and source location. Use intelligence-judgment for the reviewing analyst’s own assessment.",
+        "template_version": "1",
+        "uuid": "f0466aa0-a0e8-5eb1-bc01-10722d11ffac",
+        "Attribute": [
+          {
+            "uuid": "e4a347e3-6b04-55aa-b64f-967c6b273a27",
+            "object_relation": "authority",
+            "value": "US Department of Justice, Special Counsel’s Office",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "8a9cf148-1ddb-52ec-a945-9e7902c1fb5e",
+            "object_relation": "as-of",
+            "value": "2019-03",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "e2b87d8d-aab3-53f6-beee-c5bea6ef3244",
+            "object_relation": "proposition",
+            "value": "The Trump Campaign coordinated with the Russian government in its interference in the 2016 US presidential election.",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "3ade2fa3-2f44-564a-9e4f-3234958ab5b7",
+            "Tag": [
+              {
+                "name": "investigative-assessment:conclusion=\"not-established\""
+              }
+            ],
+            "object_relation": "finding",
+            "value": "The Office did not establish coordination as it defined that term.",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "75090f09-1223-5c33-8336-ebd93a7fa70e",
+            "object_relation": "standard",
+            "value": "A tacit or express agreement on election interference. Actions informed by or responsive to the other party alone were insufficient.",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "2fb45f7c-fa88-5e52-9919-dbc3aefe3de2",
+            "object_relation": "limitations",
+            "value": "This finding does not establish the absence of evidence or refute the proposition.",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "baa7ab75-b48f-50fe-a6cb-cf6246570fe2",
+            "object_relation": "locator",
+            "value": "Mueller report (March 2019), Vol. I, p. 2. https://www.justice.gov/archives/sco/file/1373816/dl?inline=#page=10",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0"
+      },
+      {
+        "name": "intelligence-judgment",
+        "meta-category": "misc",
+        "template_uuid": "79562e38-cc69-4580-a382-16f5c8d157c8",
+        "description": "One analyst-authored intelligence judgment with a confidence level, rationale and alternatives. Object and Analyst Relationships can link it to supporting or contrary evidence.",
+        "template_version": "1",
+        "uuid": "84e92b9a-792d-57cd-942b-be1e49992d0c",
+        "ObjectReference": [
+          {
+            "uuid": "ca823630-0bc0-5d68-b530-7d1136af888f",
+            "object_uuid": "84e92b9a-792d-57cd-942b-be1e49992d0c",
+            "referenced_uuid": "af50688b-c219-5cb1-83da-328da862359f",
+            "relationship_type": "cites"
+          },
+          {
+            "uuid": "89390363-f281-5c41-8fd8-ce7982d152f0",
+            "object_uuid": "84e92b9a-792d-57cd-942b-be1e49992d0c",
+            "referenced_uuid": "bf01e521-a6eb-5d4b-88ab-8ef4803519de",
+            "relationship_type": "cites"
+          },
+          {
+            "uuid": "99ffb3b5-2804-54cc-9c53-3e2a9ea8d409",
+            "object_uuid": "84e92b9a-792d-57cd-942b-be1e49992d0c",
+            "referenced_uuid": "f0466aa0-a0e8-5eb1-bc01-10722d11ffac",
+            "relationship_type": "cites"
+          }
+        ],
+        "Attribute": [
+          {
+            "uuid": "712e5d5a-1bfd-53d6-86ca-29c87109519a",
+            "object_relation": "title",
+            "value": "What can the Miami message establish about coordination?",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "0d2bc649-e85f-5700-9ce5-bdca3371e74e",
+            "Tag": [
+              {
+                "name": "fimi-evidence:scope=\"incident\""
+              },
+              {
+                "name": "fimi-evidence:claim-type=\"coordination\""
+              }
+            ],
+            "object_relation": "judgment",
+            "value": "The reported message shows the sender reacting to publicity. On its own it cannot establish an agreement between the Trump Campaign and the Russian government.",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "0cb04a4b-2c57-5f34-a610-7133f376f03f",
+            "object_relation": "alternative",
+            "value": "The sender could have noticed a public post after publication without prior contact with its author.",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0"
+      }
+    ],
+    "info": "Training | Mueller report, Vol. I | Miami rally publicity and the scope of the coordination finding",
+    "distribution": "0",
+    "threat_level_id": "4",
+    "analysis": "1",
+    "published": false,
+    "date": "2026-12-22"
+  }
+}
