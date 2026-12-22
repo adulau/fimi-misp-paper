@@ -64,14 +64,14 @@
 {\color{sea}\hrule height 1pt}
 \medskip
 \begin{abstract}
-Two reports can document the circulation of a notice while drawing on a single observation of its contents. An analyst who discovers this dependence must be able to correct the assessment and explain what remains supported. We examine how the open MISP information-sharing platform represents that reasoning in investigations of foreign information manipulation and interference (FIMI) and disinformation. We map European External Action Service guidance to MISP records, follow a synthetic public-service notice through review, and test whether a recipient can reconstruct the correction. A second case uses the Mueller report to distinguish a message about a rally, the Special Counsel's findings and the reviewing analyst's interpretation. A live MISP test checks the retrieval of three conclusions across both volumes. Object templates preserve the sources and standards applied to each proposition. Taxonomies make the conclusions searchable. In a controlled software comparison, one exchange path returned all three expected relationships with the wrong source. With changes to both the client and the STIX converter, the recipient recovered all three typed links and the target of dissent. The converter change remains under review. The exercise identifies a practical boundary of extensibility. A community can introduce new analytical distinctions through shared definitions, while reliable exchange requires testing what each reader receives.\end{abstract}
+Two reports can document the circulation of a notice while drawing on a single observation of its contents. An analyst who discovers this dependence must be able to correct the assessment and explain what remains supported. We examine how the open MISP information-sharing platform represents that reasoning in investigations of foreign information manipulation and interference (FIMI) and disinformation. We map European External Action Service guidance to MISP records, follow a synthetic public-service notice through review, and test whether a recipient can reconstruct the correction. A live MISP test retrieves three distinct findings from the Mueller report. A third case uses VIGINUM's account of Rokh Solis to show how the same comments bear differently on coordinated amplification and electoral effect. Object templates preserve sources and standards. Taxonomies make the conclusions searchable. In a controlled software comparison, one exchange path returned all three expected relationships with the wrong source. With changes to both the client and the STIX converter, the recipient recovered all three typed links and the target of dissent. The converter change remains under review. The exercise identifies a practical boundary of extensibility. A community can introduce new analytical distinctions through shared definitions, while reliable exchange requires testing what each reader receives.\end{abstract}
 \smallskip
 \section{What can the next analyst conclude?}
 At 09:35 a duty analyst reads two accounts of a water shutdown notice. At 10:05 the reporting desks disclose that they used the same archived page. Should the analyst retract the warning, revise the source count, or do both? The answer depends on which proposition the evidence supports. A capture can establish what appeared. Establishing who issued it and whether a shutdown is scheduled requires different checks.
 
 Gouliev and Spillane's mapping review of 30 sources covering 24 instruments identifies a gap between sharing information and consistently assessing evidence across campaigns~\cite{review}. We ask whether another analyst can recover the sources, limitations, dissent and revision of a judgment after exchange.
 
-We use the MISP Book's fictional Lydora exercise~\cite{book} to examine three tasks. First, distinguish a reported observation from an inference. Second, introduce framework-specific concepts without redesigning every investigation. Third, check whether the corrected judgment still points to the right records. The Mueller report supplies a second example of how to encode investigative findings. We review specifications and implementation changes through 22 December 2026 and test the Mueller examples on a live instance. Only Lydora enters the STIX exchange experiment. The experiment measures representation and transfer fidelity. The accuracy of human decisions remains an empirical question.
+We use the MISP Book's fictional Lydora exercise~\cite{book} to examine three tasks. First, distinguish a reported observation from an inference. Second, introduce framework-specific concepts without redesigning every investigation. Third, check whether the corrected judgment still points to the right records. We review changes through 22 December 2026. We test the Mueller examples on a live instance and check the Rokh Solis Event locally with PyMISP. Only Lydora enters the STIX exchange experiment. The experiment measures representation and transfer fidelity. The accuracy of human decisions remains an empirical question.
 
 \subsection{Provenance and evidential weight}
 The W3C provenance model provides a vocabulary for entities, activities, agents and derivation~\cite{prov}. Two publications can be distinct entities with the same ancestor. That ancestry matters differently for a claim about circulation and a claim about independent verification. Our unit of analysis is therefore a source's contribution to a specified judgment at a given time.
@@ -268,6 +268,43 @@ Would a summary describing the report as exoneration be accurate? The final pass
 We imported both unpublished, organisation-only Events into an isolated \href{https://github.com/MISP/MISP/tree/180fb7beb8811fe1b79a8db3b749197e2832c5c9}{MISP 3.0.1 instance}. A read-only user in the same organisation retrieved all eight Objects, 40 Attributes and eight Object References through both the Event view and JSON Event search. Exact Attribute tag searches returned one finding for each label shown above and none for \code{refuted}. This test covers local retrieval. It does not measure transfer between organisations.
 
 \newpage
+\section{Rokh Solis and the French municipal elections}
+What can a burst of comments tell an election analyst about a campaign's effect? In June 2026, VIGINUM described Rokh Solis, an Information Manipulation Set targeting La France Insoumise and several of its candidates in the French municipal elections of 15 and 22 March. Four websites shared technical features and received coordinated promotion. Two further sites took apparently opposing positions, one endorsing a site in the first group and the other warning about it. VIGINUM interpreted the opposition as staged~\cite[pp.~1, 14--16]{viginum}. Grouping sites by political stance alone could split one operation in two.
+
+\subsection{Reconstruct the denominator}
+The \href{https://github.com/adulau/fimi-misp-paper/blob/da0bcb3359dae9fab53a99376f8d64a9685fd4ce/examples/rokh-solis.json}{Rokh Solis training Event} records a \code{collection-scope} for three Facebook pages. Two pages targeting the Roubaix candidate fall outside the count. VIGINUM reports that many accounts disappeared after press coverage on 9 March~\cite[p.~9]{viginum}. Our observations come from the published report. We did not collect platform data.
+
+VIGINUM counted 338 comments from 138 accounts. Of these, 48 commented on at least two pages, including three on all three. The counts imply that $138-48=90$ accounts commented on exactly one page, $48-3=45$ on exactly two, and three on all three. On one video, nine of 18 visible comments appeared at 12:40 on 21 February. The report does not say how many authors of those nine comments also belonged to the group of 48.
+
+\begin{center}
+\begin{tikzpicture}[
+ box/.style={draw=sea,rounded corners=2pt,align=center,inner sep=5pt,font=\small},
+ src/.style={box,fill=wash,text width=4.35cm,minimum height=1.26cm},
+ dst/.style={box,text width=5.7cm},
+ edge/.style={-{Stealth[length=2mm]},thick,draw=sea},
+ verb/.style={midway,fill=white,inner sep=2pt,font=\sffamily\footnotesize,text=sea}]
+\node[src] (timing) at (-5,0) {\textbf{Timing \enspace p.~9}\\9 of 18 at 12:40};
+\node[src] (overlap) at (0,0) {\textbf{Overlap \enspace p.~9}\\48 of 138 on 2 or 3 pages};
+\node[src] (reach) at (5,0) {\textbf{Visibility \enspace p.~28}\\Very limited};
+\node[dst] (coord) at (-3.75,-2.35) {\textbf{J3 \enspace Coordination}\\Evidence favours coordination};
+\node[dst] (effect) at (3.75,-2.35) {\textbf{J4 \enspace Effect}\\Electoral impact remains unknown};
+\draw[edge] (timing.south) -- node[verb]{support} ([xshift=-1.25cm]coord.north);
+\draw[edge] (overlap.south) -- node[verb]{support} ([xshift=1.25cm]coord.north);
+\draw[edge] (overlap.south) -- node[verb]{context} ([xshift=-1.25cm]effect.north);
+\draw[edge] (reach.south) -- node[verb]{support} ([xshift=1.25cm]effect.north);
+\end{tikzpicture}
+\end{center}
+\tcaption{Figure 4.}{Each arrow summarises one \code{evidence-use} Object. It \code{references} a passage and \code{describes} a judgment. All four uses have \code{shared-origin}. The overlap Attribute is stored once.}
+
+\lead{J3 and J4. Change the question.}
+People following the same election might independently visit several pages. The burst strengthens the case for coordinated amplification at operation level. It cannot classify every commenter. At campaign level, VIGINUM reports very limited online visibility despite repeated amplification attempts~\cite[p.~28]{viginum}. The count measures participation. The visibility assessment concerns reach. Neither measures persuasion. The electoral effect remains unknown.
+
+\lead{F4. Keep the finding with its author.}
+J4 cites a separate \code{investigative-finding}. Only its \code{finding} Attribute carries \code{established} for VIGINUM's conclusion that the campaign met the criteria for foreign digital interference. The report leaves the precise identities and roles of the operators unresolved~\cite[pp.~1, 28]{viginum}.
+
+The proposed \code{fimi-ims} entry in MISP Galaxy \gh{misp-galaxy}{1377} links the impersonation of an association and inauthentic commenting to DISARM T0099.003 and T0116.001 respectively~\cite[pp.~7--9]{viginum}. We chose these two mappings. The Event uses existing templates and tags. A local PyMISP 3.0.0 round trip preserved all eight Objects, 40 Attributes, ten Object References and five tags.
+
+\newpage
 \section{Can the recipient reconstruct the correction?}
 We used the MISP Book's \code{lydora-analyst-data.json}~\cite{book}, the compact graph in Figure~1. Each Relationship appears in an Event-level list with explicit source type and UUID. All three originate on N2. To satisfy converter input conventions we added a fictional organisation, empty Object, Tag and Galaxy lists and Attribute timestamps copied from the Event. These additions supply no evidence.
 
@@ -336,12 +373,12 @@ Begin with an unpublished, organisation-only Event. Keep publication URLs out of
 A handover can legitimately be incomplete. Where permitted, explain that the recipient cannot inspect a source and qualify the assessment accordingly. If even the existence of a source is sensitive, use an approved summary or withhold the judgment. Never create an apparently independent public source merely to replace a restricted one.
 
 \subsection{Limits and evaluation}
-The Mueller examples illustrate how to encode a public source. We do not independently assess the Office's evidence or draw a new conclusion about the election. The Lydora fixture contains one correction, two source Attributes and a single dissent. It cannot evaluate competing revisions, cross-event access, translation quality, source independence in the field or the validity of an attribution. The reported counts are deterministic checks on one graph. They do not estimate a failure rate. The exercise also leaves open how much extra documentation analysts can sustain.
+The Mueller and Rokh Solis exercises encode public reports. We did not independently verify their underlying evidence. The Lydora fixture contains one correction, two source Attributes and a single dissent. It cannot evaluate competing revisions, cross-event access, translation quality, source independence in the field or the validity of an attribution. The reported counts are deterministic checks on one graph. They do not estimate a failure rate. The exercise also leaves open how much extra documentation analysts can sustain.
 
 A field evaluation could give independent teams the same cases with repeated reporting, disputed origins and restricted sources. Compare ordinary narrative handovers with the structured workflow. Measure correct recovery of the current judgment, provenance and dissent, erroneous claims of independence, completion time and unintended disclosure. Report disagreements separately for ambiguous cases.
 
 \section{Conclusion}
-The important correction in Lydora is small. Two publications still exist, but the desk can defend only one acquisition. MISP can preserve that distinction through a claim, a record of source use and an explicit revision. In the Mueller example, the same discipline preserves the scope of two distinct findings about interference and coordination. The practical test of any new framework is whether another authorised analyst can recover what changed, why it changed and which questions remain open.
+The important correction in Lydora is small. Two publications still exist, but the desk can defend only one acquisition. MISP can preserve that distinction through a claim, a record of source use and an explicit revision. In the Mueller exercises, it preserves the scope of each finding. In Rokh Solis, it shows how one observation can carry different weight for two judgments. The practical test of any new framework is whether another authorised analyst can recover what changed, why it changed and which questions remain open.
 
 \newpage
 \begingroup
@@ -381,6 +418,8 @@ The important correction in Lydora is small. Two publications still exist, but t
 \bibitem{disarm} DISARM Foundation. \href{https://github.com/DISARMFoundation/DISARMframeworks/blob/f1ac3b04ee17388d9ccc1ada5ad4ed1160f01fe0/generated_pages/techniques/T0099.003.md}{DISARM Frameworks, T0099.003, Impersonate Existing Organisation}. Definition at revision \code{f1ac3b0}.
 
 \bibitem{doj} R. S. Mueller III. \href{https://www.justice.gov/archives/sco/file/1373816/dl?inline=}{\emph{Report on the Investigation into Russian Interference in the 2016 Presidential Election}}. US Department of Justice, vol.~I, pp.~2, 14--50, and vol.~II, pp.~1--2, 182, March 2019.
+
+\bibitem{viginum} VIGINUM. \href{https://www.sgdsn.gouv.fr/files/files/viginum/SGDSN_VIGINUM_Technical-Report_Rokh-Solis.pdf}{\emph{Rokh Solis: Analysis of an information manipulation set targeting the March 2026 municipal elections}}. General Secretariat for Defence and National Security, France, June 2026.
 
 \bibitem{client} MISP Project. PyMISP \gh{PyMISP}{1533}. Preserve the source of a flattened Relationship. Tested revision \rev{PyMISP}{5ec0d3bf6e63ac433b159b38f0a2fddf55a85727}{5ec0d3b}, 2026.
 

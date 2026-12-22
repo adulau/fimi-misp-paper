@@ -6,7 +6,7 @@
 
 This preprint follows the fictional Lydora water notice from a duty desk's first assessment through correction and handover. The paper maps EEAS questions to MISP records and tests whether another reader can identify the evidence for the correction and the subject of a reviewer's dissent.
 
-The [manuscript](main.tex) distinguishes library definitions, deployed features and open changes as of 22 December 2026. The Lydora exchange experiment uses synthetic data and runs without a MISP server. The Mueller exercises use public report passages and can be imported into a private training instance.
+The [manuscript](main.tex) distinguishes library definitions, deployed features and open changes as of 22 December 2026. The Lydora exchange experiment uses synthetic data and runs without a MISP server. The Mueller and [Rokh Solis](#explore-rokh-solis) exercises use public report passages and can be imported into a private training instance.
 
 ## Explore the Mueller report examples
 
@@ -64,6 +64,43 @@ python3 experiments/compare_event.py examples/mueller-volume-ii.json /path/to/vo
 
 The checker accepts a single Event from the JSON view or an Events REST search. It compares identifiers, Event title, date, distribution and publication, object templates, Attribute parents, relations, types, values, tags and IDS and correlation flags, and directed references. Local database IDs and row order may differ. It does not check every metadata field or other MISP formats.
 
+## Explore Rokh Solis
+
+[Download the training Event](examples/rokh-solis.json) for section 8 and Figure 4. The source is [VIGINUM’s June 2026 technical report](https://www.sgdsn.gouv.fr/files/files/viginum/SGDSN_VIGINUM_Technical-Report_Rokh-Solis.pdf). Page numbers below refer to the printed pages. The links account for the two front pages of the PDF. The Event date records the exercise date. The finding records the source month separately.
+
+### Read the same count against two questions
+
+1. Start with the [comment analysis on p. 9](https://www.sgdsn.gouv.fr/files/files/viginum/SGDSN_VIGINUM_Technical-Report_Rokh-Solis.pdf#page=11). The collection scope covers three Facebook pages, excluding the two targeting the Roubaix candidate. Of 138 accounts posting 338 comments, 48 commented on at least two pages and three of the 48 on all three. Check the partition by adding 90 accounts on exactly one page, 45 on exactly two and three on all three.
+2. Find the text Attribute containing “338 comments”. Two `evidence-use` Objects reference that same UUID. Follow their `describes` links to the two judgments. Each use records `access=original` for the full published report. The reviewing analyst did not acquire the underlying posts. All four uses have `shared-origin`.
+3. For J3, search for `fimi-evidence:claim-type="coordination"`. The overlap contributes `support` alongside the timing of comments. Nine of 18 visible comments on one video appeared in the same minute. The video has its own denominator. The report does not identify the intersection between those authors and the 48.
+4. For J4, search for `fimi-evidence:claim-type="effect"`. The same overlap supplies `context`. [Page 28](https://www.sgdsn.gouv.fr/files/files/viginum/SGDSN_VIGINUM_Technical-Report_Rokh-Solis.pdf#page=30) reports very limited visibility. Neither passage tells us how anyone voted.
+5. Follow J4’s `cites` link to F4. The `established` conclusion applies only to VIGINUM’s assessment of foreign digital interference. [Page 1](https://www.sgdsn.gouv.fr/files/files/viginum/SGDSN_VIGINUM_Technical-Report_Rokh-Solis.pdf#page=3) discusses leads and the outstanding questions about the operators.
+
+The [proposed Rokh Solis cluster](https://github.com/MISP/misp-galaxy/pull/1377) in `fimi-ims` has UUID `84f84a89-c7a5-4905-8cee-f0b428d67441`. Where available, attach it to the Event to index the set. The mappings cover [organisation impersonation on pp. 7–8](https://www.sgdsn.gouv.fr/files/files/viginum/SGDSN_VIGINUM_Technical-Report_Rokh-Solis.pdf#page=9) and inauthentic commenting on p. 9. The example works without the cluster and omits account identifiers, campaign domains and personal allegations.
+
+### Check the example offline
+
+Use PyMISP 3.0.0 in the environment described below. From the repository root, run the following without a server or API key.
+
+~~~sh
+python - <<'PY'
+import json
+from copy import deepcopy
+from pathlib import Path
+from pymisp import MISPEvent
+from experiments.compare_event import compare, event
+
+source = event(Path("examples/rokh-solis.json"))
+loaded = MISPEvent(strict_validation=True)
+loaded.from_dict(**deepcopy(source))
+compare(source, json.loads(loaded.to_json()))
+PY
+~~~
+
+The local comparison matched eight Objects, 40 Attributes, ten directed references and the five tags on F4, J3 and J4. All Attributes have IDS use and correlation disabled. This case was tested with PyMISP only. The live results above apply to the Mueller Events.
+
+For an optional server check, use the same object and taxonomy revisions as the Mueller examples. Import the file as an unpublished, organisation-only Event on a private training instance. Before any local enrichment, compare a single JSON export with `python3 experiments/compare_event.py examples/rokh-solis.json /path/to/rokh-solis-export.json`.
+
 ## Build the paper
 
 Use pdfLaTeX with a full TeX Live installation and latexmk. The manuscript uses three local PNG screenshots in Figure 3. All other figures, tables and references are in the LaTeX source. No shell escape or external bibliography processor is needed.
@@ -95,7 +132,7 @@ make check
 
 The source checkouts take precedence over the installed packages via `PYTHONPATH`. Version strings alone cannot identify these revisions. For offline use, run `python experiments/check.py PATH_TO_FIXTURE` in the desired environment with [this exact MISP Book fixture](https://github.com/MISP/misp-book/blob/1764dfc99cd5f7fb1c9e65badf1b210061a645d7/disinformation/examples/lydora-analyst-data.json). The script checks its SHA-256 digest.
 
-The reports compare link UUIDs, both typed endpoints and verbs. They also check the Event UUID, the Notes and their subjects, the two source Attributes and the Opinion with its score, comment and target. The text Attribute warning is expected. Matching the saved baseline reproduces a known loss of information. To assess a new build, inspect the individual checks and compare them with the intended graph in Figure 1. Server integration results in section 9 come from the cited MISP reports and are outside this script.
+The reports compare link UUIDs, both typed endpoints and verbs. They also check the Event UUID, the Notes and their subjects, the two source Attributes and the Opinion with its score, comment and target. The text Attribute warning is expected. Matching the saved baseline reproduces a known loss of information. To assess a new build, inspect the individual checks and compare them with the intended graph in Figure 1. Server integration results in section 10 come from the cited MISP reports and are outside this script.
 
 ## Before arXiv submission
 
