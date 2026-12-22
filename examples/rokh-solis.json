@@ -1,0 +1,564 @@
+{
+  "Event": {
+    "uuid": "2b74b6f9-6db8-57cd-982c-fcbfffbcb9a2",
+    "Attribute": [
+      {
+        "uuid": "4699125d-943c-518f-ad09-acb8c97d5981",
+        "type": "text",
+        "value": "VIGINUM, Rokh Solis, p. 9 (paraphrase). Across 338 comments from 138 distinct accounts, 48 accounts commented on at least two of the three pages. Three of those 48 commented on all three.",
+        "category": "Other",
+        "to_ids": false,
+        "distribution": "5",
+        "disable_correlation": true
+      },
+      {
+        "uuid": "5c195922-edc1-5be0-a270-6ee8c2b49b20",
+        "type": "text",
+        "value": "VIGINUM, Rokh Solis, p. 9 (paraphrase). On one video, nine of the 18 visible comments were posted at 12:40 on 21 February 2026 by accounts with similar characteristics.",
+        "category": "Other",
+        "to_ids": false,
+        "distribution": "5",
+        "disable_correlation": true
+      },
+      {
+        "uuid": "56a92fec-835f-559c-9a06-45583fc668cd",
+        "type": "text",
+        "value": "VIGINUM, Rokh Solis, p. 28 (paraphrase). Despite repeated attempts at artificial amplification, the campaign achieved very limited online visibility.",
+        "category": "Other",
+        "to_ids": false,
+        "distribution": "5",
+        "disable_correlation": true
+      }
+    ],
+    "Object": [
+      {
+        "name": "investigative-finding",
+        "meta-category": "misc",
+        "template_uuid": "b4138df0-b955-4591-a772-5d5f2cd2911a",
+        "description": "One attributed conclusion in an investigation, with the proposition, applicable standard and source location. Use intelligence-judgment for the reviewing analyst’s own assessment.",
+        "template_version": "1",
+        "uuid": "bd5d520f-d4b7-5341-abc2-e0b5c45b70e9",
+        "Attribute": [
+          {
+            "uuid": "95eb4605-76bc-5557-a9be-07562ec3b1c2",
+            "object_relation": "authority",
+            "value": "VIGINUM, General Secretariat for Defence and National Security (France)",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "e982777d-857c-564a-bb40-f192c8a24787",
+            "object_relation": "as-of",
+            "value": "2026-06",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "841c1096-ea8c-5300-9e6d-7f59c9807842",
+            "object_relation": "proposition",
+            "value": "The Rokh Solis campaign targeting La France Insoumise and several of its candidates in the March 2026 French municipal elections met the criteria for foreign digital interference.",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "f342c45e-1ae7-563a-9cd9-fe1ef521176b",
+            "Tag": [
+              {
+                "name": "investigative-assessment:conclusion=\"established\""
+              }
+            ],
+            "object_relation": "finding",
+            "value": "VIGINUM concluded that the activities of Rokh Solis met the criteria for foreign digital interference.",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "f1da6313-d517-5775-91de-c46a464e80ac",
+            "object_relation": "basis",
+            "value": "VIGINUM describes misleading content, coordinated promotion of four sites, indicators of foreign involvement and an attempt to distort information available to voters (pp. 1–2, 28). Two further sites took apparently opposing positions within the same ecosystem (pp. 1, 14–15).",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "bc711c97-8c37-5114-b913-1845698c1689",
+            "object_relation": "limitations",
+            "value": "VIGINUM discusses leads but leaves the precise identities and roles of the operators unresolved (pp. 1, 28). The finding does not measure changes in voting behaviour.",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "06148781-df57-55a9-b4fb-40ac445d4c77",
+            "object_relation": "locator",
+            "value": "VIGINUM, Rokh Solis (June 2026), p. 28. https://www.sgdsn.gouv.fr/files/files/viginum/SGDSN_VIGINUM_Technical-Report_Rokh-Solis.pdf#page=30",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0"
+      },
+      {
+        "name": "intelligence-judgment",
+        "meta-category": "misc",
+        "template_uuid": "79562e38-cc69-4580-a382-16f5c8d157c8",
+        "description": "One analyst-authored intelligence judgment with a confidence level, rationale and alternatives. Object and Analyst Relationships can link it to supporting or contrary evidence.",
+        "template_version": "1",
+        "uuid": "f97f8bdb-8867-5fa9-be6b-6f0904997225",
+        "Attribute": [
+          {
+            "uuid": "d3c1cfab-cb01-5943-9d2f-b7f70a15f52b",
+            "object_relation": "title",
+            "value": "Does the reported commenting pattern support coordinated amplification?",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "3f636b24-9894-5ae1-b4a0-e3025b9b3f31",
+            "Tag": [
+              {
+                "name": "fimi-evidence:scope=\"operation\""
+              },
+              {
+                "name": "fimi-evidence:claim-type=\"coordination\""
+              }
+            ],
+            "object_relation": "judgment",
+            "value": "The overlap across pages and tightly clustered comments support coordinated amplification in the February 2026 sample. They do not identify the operator or classify every account.",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "1b87db39-b26a-5b0e-9791-a88b73770919",
+            "object_relation": "alternative",
+            "value": "People following the same election could comment on several pages independently. Timing makes that explanation less persuasive for the burst.",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0"
+      },
+      {
+        "name": "intelligence-judgment",
+        "meta-category": "misc",
+        "template_uuid": "79562e38-cc69-4580-a382-16f5c8d157c8",
+        "description": "One analyst-authored intelligence judgment with a confidence level, rationale and alternatives. Object and Analyst Relationships can link it to supporting or contrary evidence.",
+        "template_version": "1",
+        "uuid": "27c17dbf-732d-5e3b-a67c-938332b1ff61",
+        "ObjectReference": [
+          {
+            "uuid": "f91b488b-f4ef-5279-89bf-bb5698b02654",
+            "object_uuid": "27c17dbf-732d-5e3b-a67c-938332b1ff61",
+            "referenced_uuid": "bd5d520f-d4b7-5341-abc2-e0b5c45b70e9",
+            "relationship_type": "cites"
+          }
+        ],
+        "Attribute": [
+          {
+            "uuid": "8c487c4e-2abd-5574-a231-5101c40e590c",
+            "object_relation": "title",
+            "value": "Can these observations establish a change in voting behaviour?",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "ad1db5ce-2c59-5d77-a714-35adf51e1d78",
+            "Tag": [
+              {
+                "name": "fimi-evidence:scope=\"campaign\""
+              },
+              {
+                "name": "fimi-evidence:claim-type=\"effect\""
+              }
+            ],
+            "object_relation": "judgment",
+            "value": "The report describes very limited online visibility. The comment sample supplies no measure of voter exposure or change in voting behaviour. Electoral impact remains unknown.",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0"
+      },
+      {
+        "name": "collection-scope",
+        "meta-category": "misc",
+        "template_uuid": "f5242518-42ea-5481-a18a-187398cbb3c7",
+        "description": "Scope and outcome of a collection effort for one question and channel. Use describes to link it to a judgment and repeat for each language, time window or access condition.",
+        "template_version": "1",
+        "uuid": "e5132653-1785-53cf-a7cc-b977fa9297cd",
+        "ObjectReference": [
+          {
+            "uuid": "6d60a9c9-8688-5a8a-88bb-5b43d652b6e5",
+            "object_uuid": "e5132653-1785-53cf-a7cc-b977fa9297cd",
+            "referenced_uuid": "f97f8bdb-8867-5fa9-be6b-6f0904997225",
+            "relationship_type": "describes"
+          }
+        ],
+        "Attribute": [
+          {
+            "uuid": "7acd5234-d240-5ec7-88d3-1becbfb1ee95",
+            "object_relation": "question",
+            "value": "How many distinct accounts commented on more than one of the three main Facebook pages examined in section 2.1.6?",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "47fcffb3-95cb-5e3a-8c9f-8375beec282e",
+            "object_relation": "channel",
+            "value": "Facebook comments on the three main pages in VIGINUM’s February 2026 analysis (p. 9).",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "801ff6ff-4d6d-56eb-8d26-1328e06a07b6",
+            "object_relation": "coverage",
+            "value": "observed",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "ca1afbef-d3b4-5e12-8495-4586bc4206b8",
+            "object_relation": "method",
+            "value": "Review of the published aggregate counts and timing in the full report. No collection of platform records by the reviewing analyst.",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "a2ee72c9-dbf2-51c9-95f7-63c24d181431",
+            "object_relation": "limitations",
+            "value": "The counts exclude two pages targeting the Roubaix candidate. VIGINUM reports account removals following press coverage on 9 March. Accounts cannot be equated with individual voters.",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0"
+      },
+      {
+        "name": "evidence-use",
+        "meta-category": "misc",
+        "template_uuid": "ce2469bf-d7e7-52d3-a567-efec4a511882",
+        "description": "One analyst assessment of one source passage for one judgment. Link the judgment with describes, the passage or report with references and known original material with based-on.",
+        "template_version": "1",
+        "uuid": "52292a77-b828-5e9a-ba6c-9d5140f07e64",
+        "ObjectReference": [
+          {
+            "uuid": "886fb510-1553-53dc-84b8-176fad50f492",
+            "object_uuid": "52292a77-b828-5e9a-ba6c-9d5140f07e64",
+            "referenced_uuid": "f97f8bdb-8867-5fa9-be6b-6f0904997225",
+            "relationship_type": "describes"
+          },
+          {
+            "uuid": "b8092c20-8b2f-58ac-9c0e-cef6aaf78713",
+            "object_uuid": "52292a77-b828-5e9a-ba6c-9d5140f07e64",
+            "referenced_uuid": "4699125d-943c-518f-ad09-acb8c97d5981",
+            "relationship_type": "references"
+          }
+        ],
+        "Attribute": [
+          {
+            "uuid": "189392e7-f6f1-562c-9415-87643fb78bc5",
+            "object_relation": "locator",
+            "value": "VIGINUM, Rokh Solis (June 2026), p. 9. https://www.sgdsn.gouv.fr/files/files/viginum/SGDSN_VIGINUM_Technical-Report_Rokh-Solis.pdf#page=11",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "1ca82dbe-a66c-5296-a132-c74b97818e5a",
+            "object_relation": "contribution",
+            "value": "support",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "ed09e113-a528-5f48-b8bf-1d3c3385df8f",
+            "object_relation": "dependence",
+            "value": "shared-origin",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "5a8c6dd3-54a9-5a1d-94e4-ad6888e86fa1",
+            "object_relation": "access",
+            "value": "original",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "38d15367-2725-5193-9188-361bb4db7a66",
+            "object_relation": "rationale",
+            "value": "Cross-page participation supports a coordination hypothesis alongside the timing reported in the same investigation. The 48 include the three present on all pages.",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0"
+      },
+      {
+        "name": "evidence-use",
+        "meta-category": "misc",
+        "template_uuid": "ce2469bf-d7e7-52d3-a567-efec4a511882",
+        "description": "One analyst assessment of one source passage for one judgment. Link the judgment with describes, the passage or report with references and known original material with based-on.",
+        "template_version": "1",
+        "uuid": "02cdf4fb-e458-56f5-9ef1-baf9ec325ef4",
+        "ObjectReference": [
+          {
+            "uuid": "59e7fb4b-c546-5bdd-8bcb-6aa948d02db7",
+            "object_uuid": "02cdf4fb-e458-56f5-9ef1-baf9ec325ef4",
+            "referenced_uuid": "f97f8bdb-8867-5fa9-be6b-6f0904997225",
+            "relationship_type": "describes"
+          },
+          {
+            "uuid": "aa9e36aa-bb89-5b32-9811-3297ab10ebfd",
+            "object_uuid": "02cdf4fb-e458-56f5-9ef1-baf9ec325ef4",
+            "referenced_uuid": "5c195922-edc1-5be0-a270-6ee8c2b49b20",
+            "relationship_type": "references"
+          }
+        ],
+        "Attribute": [
+          {
+            "uuid": "29b2b6d5-2e01-5a41-9a30-f5730cd54989",
+            "object_relation": "locator",
+            "value": "VIGINUM, Rokh Solis (June 2026), p. 9. https://www.sgdsn.gouv.fr/files/files/viginum/SGDSN_VIGINUM_Technical-Report_Rokh-Solis.pdf#page=11",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "9b951b3d-40b3-5407-97eb-c0f019a5f716",
+            "object_relation": "contribution",
+            "value": "support",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "b5475672-a913-501e-86cf-be4d5cb159ce",
+            "object_relation": "dependence",
+            "value": "shared-origin",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "360c9eef-765c-5a6e-96e8-7c881597eb13",
+            "object_relation": "access",
+            "value": "original",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "db4a1428-1499-5917-b351-db33c01d930a",
+            "object_relation": "rationale",
+            "value": "A burst in one minute adds timing evidence to the overlap in the same report. The 18 comments belong to one video. The report does not say the authors of those comments were among the 48.",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0"
+      },
+      {
+        "name": "evidence-use",
+        "meta-category": "misc",
+        "template_uuid": "ce2469bf-d7e7-52d3-a567-efec4a511882",
+        "description": "One analyst assessment of one source passage for one judgment. Link the judgment with describes, the passage or report with references and known original material with based-on.",
+        "template_version": "1",
+        "uuid": "844a27ce-c823-53b6-880b-3663b0f06718",
+        "ObjectReference": [
+          {
+            "uuid": "ace3236c-0088-5ee9-b3fe-094236d6abf5",
+            "object_uuid": "844a27ce-c823-53b6-880b-3663b0f06718",
+            "referenced_uuid": "27c17dbf-732d-5e3b-a67c-938332b1ff61",
+            "relationship_type": "describes"
+          },
+          {
+            "uuid": "d01d9d09-7926-523e-8e4b-4a66b6e36a01",
+            "object_uuid": "844a27ce-c823-53b6-880b-3663b0f06718",
+            "referenced_uuid": "4699125d-943c-518f-ad09-acb8c97d5981",
+            "relationship_type": "references"
+          }
+        ],
+        "Attribute": [
+          {
+            "uuid": "d08d87ae-9c0b-5dc9-82b4-d50cdee5d8d4",
+            "object_relation": "locator",
+            "value": "VIGINUM, Rokh Solis (June 2026), p. 9. https://www.sgdsn.gouv.fr/files/files/viginum/SGDSN_VIGINUM_Technical-Report_Rokh-Solis.pdf#page=11",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "f4b6813f-295d-5aed-8f52-1c737137e14d",
+            "object_relation": "contribution",
+            "value": "context",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "a10fb9f3-23ee-5385-bbdf-b1fc19500e2f",
+            "object_relation": "dependence",
+            "value": "shared-origin",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "987fdfb0-e5ef-5f2e-993b-55ff37a1c830",
+            "object_relation": "access",
+            "value": "original",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "2123ee1e-512f-5778-86a1-1d716438fcff",
+            "object_relation": "rationale",
+            "value": "This count from the same investigation describes posting activity. It gives neither the number of people reached nor how they voted.",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0"
+      },
+      {
+        "name": "evidence-use",
+        "meta-category": "misc",
+        "template_uuid": "ce2469bf-d7e7-52d3-a567-efec4a511882",
+        "description": "One analyst assessment of one source passage for one judgment. Link the judgment with describes, the passage or report with references and known original material with based-on.",
+        "template_version": "1",
+        "uuid": "53482efc-891e-503d-8fd9-9aa97a510840",
+        "ObjectReference": [
+          {
+            "uuid": "f2fb325d-6e66-502a-af24-1d58d466741a",
+            "object_uuid": "53482efc-891e-503d-8fd9-9aa97a510840",
+            "referenced_uuid": "27c17dbf-732d-5e3b-a67c-938332b1ff61",
+            "relationship_type": "describes"
+          },
+          {
+            "uuid": "19674c1d-a6dc-58fc-8759-bacd89458824",
+            "object_uuid": "53482efc-891e-503d-8fd9-9aa97a510840",
+            "referenced_uuid": "56a92fec-835f-559c-9a06-45583fc668cd",
+            "relationship_type": "references"
+          }
+        ],
+        "Attribute": [
+          {
+            "uuid": "c3713b47-ae58-5816-950f-104953910a41",
+            "object_relation": "locator",
+            "value": "VIGINUM, Rokh Solis (June 2026), p. 28. https://www.sgdsn.gouv.fr/files/files/viginum/SGDSN_VIGINUM_Technical-Report_Rokh-Solis.pdf#page=30",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "9e765bf0-2415-5535-9322-44b4b5c06904",
+            "object_relation": "contribution",
+            "value": "support",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "69df2a69-1a9f-54f1-b813-bc2833134b2a",
+            "object_relation": "dependence",
+            "value": "shared-origin",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "becae373-1fec-51b1-9ff0-1ff9bd9c40ab",
+            "object_relation": "access",
+            "value": "original",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "8f2ef08f-d8be-582e-9466-1e4f6be04bcb",
+            "object_relation": "rationale",
+            "value": "The report summarises visibility across the campaign. It supports a limited-visibility assessment and provides no estimate of persuasion. This is the same investigation as the comment analysis.",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0"
+      }
+    ],
+    "info": "Training | VIGINUM, Rokh Solis | What do coordinated comments tell us about electoral impact?",
+    "distribution": "0",
+    "threat_level_id": "4",
+    "analysis": "1",
+    "published": false,
+    "date": "2026-12-22"
+  }
+}

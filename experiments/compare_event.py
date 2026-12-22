@@ -1,4 +1,4 @@
-"""Compare a Mueller exercise with a single MISP JSON view or events/restSearch export."""
+"""Compare a training Event with a single MISP JSON view or events/restSearch export."""
 import argparse
 import json
 from pathlib import Path
