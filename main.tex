@@ -1,0 +1,342 @@
+% Standalone pdfLaTeX source. Set \paperauthor and \paperaffiliation before submission.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt,headsep=9mm]{geometry}
+\usepackage{booktabs,tabularx,array,enumitem,titlesec,fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{xurl,hyperref}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006660}
+\definecolor{muted}{HTML}{405767}
+\definecolor{wash}{HTML}{EDF5F4}
+\newcommand{\paperauthor}{}
+\newcommand{\paperaffiliation}{}
+\newcommand{\papertitle}{Analysing foreign information manipulation and interference (FIMI) and disinformation with MISP}
+\title{\papertitle}
+\author{\paperauthor}
+\date{22 December 2026}
+\hypersetup{colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,
+ pdftitle={\papertitle},pdfauthor={\paperauthor},
+ pdfkeywords={FIMI, disinformation, MISP, provenance, analyst data, STIX}}
+\renewenvironment{abstract}{\begingroup\small\lead{Abstract}}{\par\endgroup}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\lead}[1]{\textbf{#1}\enspace}
+\newcommand{\gh}[2]{\href{https://github.com/MISP/#1/pull/#2}{\##2}}
+\newcommand{\rev}[3]{\href{https://github.com/MISP/#1/tree/#2}{\texttt{#3}}}
+\newcommand{\labeltext}[1]{{\sffamily\bfseries\color{sea}\small #1}}
+\newcommand{\tcaption}[2]{\par\smallskip{\small\noindent\labeltext{#1}\enspace #2\par}\medskip}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{.65em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1.2ex}{.55ex}
+\titlespacing*{\subsection}{0pt}{1ex}{.3ex}
+\setcounter{secnumdepth}{1}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt plus .6pt minus .4pt}
+\setlength{\emergencystretch}{1em}
+\setlist{nosep,leftmargin=1.5em,itemsep=3pt}
+\renewcommand{\arraystretch}{1.19}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}FIMI and disinformation analysis with MISP}
+\fancyhead[R]{\sffamily\small\color{muted}Preprint\enspace / \enspace December 2026}
+\fancyfoot[C]{\sffamily\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\small\bfseries\color{sea}RESEARCH PREPRINT\hfill 22 DECEMBER 2026\par}
+\vspace{2mm}
+{\sffamily\bfseries\fontsize{22}{25}\selectfont\color{ink}\raggedright
+\papertitle\par}
+\ifx\paperauthor\empty\else
+{\large\paperauthor\par}
+{\small\paperaffiliation\par}
+\fi
+\vspace{3mm}
+{\color{sea}\hrule height 1pt}
+\medskip
+\begin{abstract}
+Two reports can document the circulation of a notice while drawing on a single observation of its contents. An analyst who discovers this dependence must be able to correct the assessment and explain what remains supported. We examine how the open MISP information-sharing platform represents that reasoning in investigations of foreign information manipulation and interference (FIMI) and disinformation. We map European External Action Service guidance to MISP records, follow a synthetic public-service notice through review, and test whether a recipient can reconstruct the correction. Recent object templates record the contribution of a passage to a particular judgment and the limits of collection. Taxonomies identify the question under review. Galaxy entries describe recurring activity even when the operator remains unknown. In a controlled software comparison, one exchange path returned all three expected relationships with the wrong source. With changes to both the client and the STIX converter, the recipient recovered all three typed links and the target of dissent. The converter change remains under review. The exercise identifies a practical boundary of extensibility. A community can introduce new analytical distinctions through shared definitions, while reliable exchange requires testing what each reader receives.\end{abstract}
+\smallskip
+\section{What can the next analyst conclude?}
+At 09:35 a duty analyst reads two accounts of a water shutdown notice. At 10:05 the reporting desks disclose that they used the same archived page. Should the analyst retract the warning, revise the source count, or do both? The answer depends on which proposition the evidence supports. A capture can establish what appeared. Establishing who issued it and whether a shutdown is scheduled requires different checks.
+
+Gouliev and Spillane's mapping review of 30 sources covering 24 instruments identifies a gap between sharing information and consistently assessing evidence across campaigns~\cite{review}. We ask whether another analyst can recover the sources, limitations, dissent and revision of a judgment after exchange.
+
+We use the MISP Book's fictional Lydora exercise~\cite{book} to examine three tasks. First, distinguish a reported observation from an inference. Second, introduce framework-specific concepts without redesigning every investigation. Third, check whether the corrected judgment still points to the right records. The study combines a review of public specifications and implementation changes through 22 December 2026 with a reproducible single-case software experiment. It measures representation and transfer fidelity. The accuracy of human decisions remains an empirical question.
+
+\subsection{Provenance and evidential weight}
+The W3C provenance model provides a vocabulary for entities, activities, agents and derivation~\cite{prov}. Two publications can be distinct entities with the same ancestor. That ancestry matters differently for a claim about circulation and a claim about independent verification. Our unit of analysis is therefore a source's contribution to a specified judgment at a given time.
+
+\newpage
+\section{From an analytical question to a record}
+The European External Action Service (EEAS) describes FIMI in terms of coordinated, intentional and manipulative behaviour with potential harm to values or political processes. Its definition of disinformation focuses on false or misleading information disseminated for gain or deliberate deception, with potential public harm~\cite[p.~4]{first}. A genuine document can be used manipulatively. An incorrect service announcement can arise from an ordinary mistake. At intake, the desk may have evidence for neither intent nor a foreign connection. Both investigations can start with the same observation record.
+
+\subsection{Which part of MISP carries which assertion?}
+MISP was designed for collaborative threat intelligence sharing~\cite{misp}. Its published formats cover core JSON, object templates, taxonomies and galaxies~\cite{formats}. We use \emph{MISP standard} to mean this family of open specifications. Analyst Data, reporting forms and user interfaces are discussed as implementation facilities. Availability in a particular client or server must be checked separately.
+
+{\small
+\begin{tabularx}{\linewidth}{@{}L{.26\linewidth}Y Y@{}}
+\toprule
+\textbf{Analyst's task} & \textbf{Representation} & \textbf{Meaning in this case} \\
+\midrule
+Bound the inquiry & Event with distribution controls and an Event Report & The desk's working file and dated narrative. Several incidents may later be compared.\\
+Record an observation & Attribute with a type, value and unique identifier (UUID), or a templated Object grouping Attributes & A publication URL, a capture time and an archived extract have different evidential roles.\\
+Describe a connection & Object Reference with a named relation from an Object to an Object or Attribute & A review of a passage can point to its source and to the judgment it informs.\\
+Index a question & Taxonomy machine tag on a particular Attribute & The desk can retrieve assessments of authenticity without asserting a verdict.\\
+Identify a recurring concept & Galaxy cluster value with a UUID, references and aliases & A common behavioural technique can be recognised across investigations.\\
+Record review and revision & Analyst Data records with their own UUIDs, subjects and distribution & A Note expresses a judgment. An Opinion addresses that Note. A Relationship links its correction to it.\\
+\bottomrule
+\end{tabularx}\par}
+\tcaption{Table 1.}{A division of labour among MISP records. The last three rows describe different kinds of assertions about the same underlying material.}
+
+\subsection{Use the smallest record that answers the question}
+A field team can begin with a private Event, a text Attribute and a dated Note. A desk comparing dozens of sources benefits from typed Objects and repeatable fields. A report should give a reader the conclusion and its limits, with references to the underlying records. Keep one authoritative assessment per version if several views display it. Otherwise a copy in prose can silently remain current after the structured record changes.
+
+\newpage
+\section{A correction that preserves the disagreement}
+The Lydora notice claims that water service will stop for seven days. The scenario supplies a ground truth for training, but the useful exercise is to make each decision using only what the duty desk knew at the time~\cite{book}. All times below are UTC on 11 November 2026.
+
+\lead{09:20 to 09:45.}
+An archive extract (C1) records the notice. Two accounts, R1 and R2, carry matching wording. At 09:35 the desk writes Note N1, suggesting that the accounts may independently confirm appearance. At 09:45 a reviewer points out that neither desk supplied a distinct capture identifier. The reviewer assigns an Opinion of 15 to N1. On MISP's 0--100 scale this expresses low agreement with that particular assessment. It says nothing about the reliability of the water authority or the probability of a shutdown.
+
+\lead{10:05 to 10:15.}
+The joint desk confirms that both accounts used C1. The analyst records the confirmation as R3 and writes N2. There is one documented acquisition. Independent confirmation remains unestablished. N2 cites C1 for the appearance and R3 for the common origin. The reviewer has no reason to carry the earlier dissent over to N2.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,
+ card/.style={draw=muted,rounded corners=2pt,align=center,minimum width=4.25cm,
+ minimum height=1.12cm,inner sep=3pt,font=\sffamily\small},
+ edge/.style={-{Stealth[length=2.2mm]},line width=.85pt,draw=sea},
+ verb/.style={fill=white,inner sep=2pt,text=sea,font=\sffamily\footnotesize}]
+\node[card,fill=wash] (n2) at (2.35,0) {\textbf{N2 \enspace Correction}\\One acquisition};
+\node[card] (n1) at (11.85,0) {\textbf{N1 \enspace Initial Note}\\Possibly independent};
+\node[card] (c1) at (2.35,-2.62) {\textbf{C1 \enspace Extract}\\Notice on page};
+\node[card] (r3) at (7.10,-2.62) {\textbf{R3 \enspace Desk report}\\Shared origin};
+\node[card,dashed] (o) at (11.85,-2.62) {\textbf{Opinion \enspace 15}\\Reuse is plausible};
+\draw[edge] (n2) -- node[verb]{supersedes} (n1);
+\draw[edge] (n2) -- node[verb]{supported-by} (c1);
+\draw[edge] (n2.south east) -- node[verb,pos=.53]{supported-by} (r3.north);
+\draw[edge,dashed,draw=muted] (o) -- node[verb,text=muted]{subject} (n1);
+\end{tikzpicture}
+\end{center}
+\tcaption{Figure 1.}{The six Analyst Data records are two Notes, one Opinion and three solid arrows. The dashed arrow is the Opinion's subject field. C1 and R3 are Attributes. The two initial reports appear in the Notes' text and have no separate nodes in this compact fixture.}
+
+\lead{14:00.}
+In the extended exercise the authority disavows the notice through a verified channel. A separately maintained operations log shows no corresponding scheduled shutdown for the district and period. Before treating the log as independent, the analyst checks who supplies it, how quickly it updates and whether it merely repeats the clarification. Both checks bear on the alleged plan. Only the clarification directly addresses authorship.
+
+\lead{Handover.}
+\emph{The notice appeared on the archived page. Both news accounts used that capture. The authority denies issuing the notice and the district log contains no corresponding planned shutdown. We have not identified the creator.} This wording preserves the evidence for circulation, limits the operational conclusion to the period checked and leaves intent open.
+
+\subsection{Following the notice across channels}
+In the larger training case, a second channel distributes a PDF with the same SHA-256 digest. If authorised, retain the digest, source locator, publication and acquisition times, then inspect matching Attributes in the Correlation view. Record a Sighting with time and source for each subsequent observation of the tracked value. This supports a statement about reuse. Two Sightings cannot quantify audience size, and a shared file alone cannot distinguish coordination from ordinary republication. Keep a separate discussion about water service unlinked until there is evidence connecting it to the notice~\cite{book}.
+
+\newpage
+\section{Making dependence and missing observations searchable}
+The compact exercise is enough to reconstruct one correction. For comparisons across cases, a reviewer may also need to ask which extracts share an origin, or which searches failed for lack of access. The structured exercise uses \code{page-capture}, \code{intelligence-report}, \code{intelligence-source-assessment} and \code{intelligence-judgment} Objects~\cite{book}. Two additional templates make those questions explicit~\cite{objects}.
+
+\subsection{The contribution depends on the proposition}
+An \code{evidence-use} Object records one passage's contribution to one judgment. The required fields are contribution, dependence and rationale. Use \code{describes} for the link to the judgment Object, \code{references} for the source report and \code{based-on} for known original material. These are Object References. Figure~1 uses Analyst Relationships, which can originate on Notes. Keep the two mechanisms distinct when writing queries.
+
+{\small
+\begin{tabularx}{\linewidth}{@{}L{.27\linewidth}L{.26\linewidth}Y@{}}
+\toprule
+\textbf{Passage and question} & \textbf{Contribution and dependence} & \textbf{Rationale to preserve}\\
+\midrule
+R2 on appearance & \code{support}, \code{shared-origin} & R1 and R2 both derive from C1. Count one acquisition for this claim.\\
+R2 on authorship & \code{context}, \code{shared-origin} & The logo repeats the same assertion of identity. R2 supplies no issuer check.\\
+R3 on independent capture & \code{contrary}, \code{unknown} & The desk identifies reuse. How it verified the reporting chain still needs documentation.\\
+Operations log on the scheduled shutdown & \code{contrary}, \code{independent} if verified & Identify the separate custodian and update process. Compare them with the origin of the denial.\\
+\bottomrule
+\end{tabularx}\par}
+\tcaption{Table 2.}{Illustrative coding choices for the extended case. An assessor can also mark partially shared material and identify precisely which part is new.}
+
+\subsection{Record the search that produced the result}
+A \code{collection-scope} Object requires a question, channel and coverage. Record the method, interval, language, collection time and limitations where known. For the shutdown question, a completed query of a relevant register with no entry supports \code{no-match}. An inaccessible archive warrants \code{unavailable}. A channel omitted from the plan is \code{not-examined}. The other coverage values are \code{observed} and \code{unknown}. Create separate records when access or language changes. A negative result outside the register's coverage carries little weight.
+
+A desk can now retrieve appearance judgments, follow their evidence-use records and group known acquisitions by identifier. Report unknown origins separately. Two archives may still derive from one provider.
+
+\subsection{Keep assessment scales separate}
+Use the \code{admiralty-scale} taxonomy for source reliability and information credibility, and the confidence field of an intelligence judgment for the analyst's assessment of its basis. Keep reviewer agreement in an Opinion. A usually reliable publisher may reproduce a poorly sourced claim. A reviewer can agree with a low-confidence judgment precisely because it states the limits of the evidence.
+
+\newpage
+\section{Moving from an incident to a FIMI assessment}
+The first EEAS report organises investigation around Actor, Behaviour, Content, Degree and Effect (ABCDE)~\cite[pp.~27--31]{first}. The MISP \code{fimi-incident-review} Event template uses these headings to prompt an Event Report~\cite{template}. Answering the prompts may lead the analyst to close a case without making a FIMI determination.
+
+{\small
+\begin{tabularx}{\linewidth}{@{}L{.16\linewidth}Y Y@{}}
+\toprule
+\textbf{Dimension} & \textbf{Evidence to retain} & \textbf{Question still open in Lydora}\\
+\midrule
+Actor & Publisher account, claimed identity and independently verified issuer channel & Who controlled the account at publication time?\\
+Behaviour & Branding comparison, capture sequence and distribution links & Was impersonation deliberate? Were the publishers acting together?\\
+Content & Exact wording, document version, language and context & Did translations alter the claim?\\
+Degree & Time-bounded shares and views, platform coverage and duplicate handling & How many distinct people saw it?\\
+Effect & Relevant outcome measures, timing, comparison population and alternatives & Did exposure cause a change in behaviour?\\
+\bottomrule
+\end{tabularx}\par}
+\tcaption{Table 3.}{An analyst's crosswalk. A correction issued by the authority is a response. To evaluate its effect, define a subsequent outcome and a way to measure it~\cite[pp.~20--22]{second}.}
+
+\subsection{Which claim and which channel?}
+Apply \code{fimi-evidence:scope="incident"} and \code{fimi-evidence:claim-type="appearance"} to the judgment Attribute in the structured case~\cite{tax}. Other scopes are operation and campaign. Authenticity, coordination, attribution, effect and response each warrant their own question. In a Note-only workflow write the scope and question in the Note. Applying all the tags to the Event would lose the pairing.
+
+The EEAS Exposure Matrix concerns channels~\cite[pp.~14--19]{third}. The optional \code{fimi-exposure} taxonomy distinguishes official state channels, state-controlled outlets, state-linked channels and state-aligned channels~\cite{tax}. Record the state considered, period, assessor, evidence, contrary indications and date in a Note on the channel Attribute. The last category remains unattributed. It requires corroborating technical and behavioural indications of repeated interaction or alignment with attributed infrastructure. A repeated slogan cannot carry that assessment. In Lydora the analyst leaves the channel unclassified.
+
+\subsection{What persists across incidents?}
+An Information Manipulation Set (IMS) groups persistent behaviours and resources whose operator may be unknown~\cite[pp.~8, 28--29]{fourth}. Five entries in the \code{fimi-ims} galaxy follow the fourth EEAS report~\cite{galaxy}. For example, it describes Storm-1516 as Russia-aligned and unattributed. Preserve that assessment's source and date. A match with a named set is a lead to compare incidents. A claim of common control requires its own supporting evidence.
+
+\newpage
+\section{Adapting the model as requirements change}
+A new framework may change what a team asks, which concepts it shares or what a recipient must be able to reconstruct. Those are different engineering requirements. Three recent changes illustrate the distinction.
+
+\subsection{Preserving the meaning of a technique}
+In Lydora an analyst can compare imitation of the authority's branding with DISARM T0099.003, \emph{Impersonate Existing Organisation}~\cite{disarm}. The identifier indexes behaviour. It cannot identify the operator. Even a stable identifier has limited value if a reader cannot recover the definition used at the time.
+
+The DISARM maintenance change in MISP Galaxy~\cite{galaxy} preserved 564 entry identifiers across four catalogues and pinned the sources to a matching upstream revision. The maintainers removed 218 links derived from an empty external identifier and kept 354 links with resolvable destinations. Another 102 historical links to 33 absent targets remained documented for reconciliation. Assigning a nearby technique to fill a missing target would silently change earlier analyses. A framework update should preserve the citation and make unresolved mappings visible.
+
+\subsection{Adding an investigative standard of proof}
+The US Special Counsel's report explains that a failure to establish particular facts can coexist with evidence bearing on them~\cite[vol.~I, p.~2]{doj}. A reader converting the report into an event graph risks conflating testimony with a finding or treating participation in a public event as evidence of knowing coordination. The same issue arises when interpreting platform investigations.
+
+The \code{investigative-statement} Object records a speaker's account, its form and a locator. The \code{investigative-finding} Object records one proposition, the authority's finding and the source location, with room for its standard and limitations~\cite{objects}. The \code{investigative-assessment} taxonomy offers four conclusion values for a finding Attribute. Use \code{established}, \code{not-established}, \code{refuted} or \code{no-determination} according to the source's explicit conclusion~\cite{tax}. Silence and redaction alone select none of these. Keep the reviewing analyst's judgment separate.
+
+Two further IMS entries distinguish the Internet Research Agency social media campaign from the DCLeaks and Guccifer 2.0 release operation~\cite{galaxy,doj}. The MISP editors derived these groupings from the report. A person sharing a publication may be outside the set even if the publication itself is relevant.
+
+\subsection{A rule for choosing an extension}
+Start with a report prompt when the need is a question. Use a taxonomy when teams need the same filter, a versioned Object when fields repeat together, and a Galaxy value when a concept needs a stable shared identity. Retain dated judgments and dissent in case records. If a reader loses the subject of an assertion during exchange, adding vocabulary cannot repair that loss. The following experiment tests this last boundary.
+
+\newpage
+\section{Can the recipient reconstruct the correction?}
+We used the MISP Book's \code{lydora-analyst-data.json}~\cite{book}, the compact graph in Figure~1. Each Relationship appears in an Event-level list with explicit source type and UUID. All three originate on N2. To satisfy converter input conventions we added a fictional organisation, empty Object, Tag and Galaxy lists and Attribute timestamps copied from the Event. These additions supply no evidence.
+
+\lead{Method.}
+We crossed PyMISP 3.0.0 (P0) and its source revision \code{5ec0d3b} (P1) with misp-stix 2026.12.10 (S0) and its proposed revision \code{5938591} (S1)~\cite{client,converter}. For each pair we measured three paths in Python 3.12.14. The first loads and serialises the Event in PyMISP. The second passes the original dictionary to the Structured Threat Information Expression (STIX) 2.1 exporter. The third passes the loaded PyMISP object to it. For both STIX paths we serialised the bundle, parsed it with \code{stix2} 3.0.2 allowing custom objects and used the MISP internal importer~\cite{stix}.
+
+A link matches when its UUID, source type and UUID, verb, and destination type and UUID match the input. We compared the Opinion's UUID, typed subject, comment and score, treating 15 and its decimal string as equivalent. We also checked Event identity, Attribute identifiers, types and values, and the Notes' identifiers, subjects and text.
+
+{\small
+\begin{tabularx}{\linewidth}{@{}lYYYY@{}}
+\toprule
+\textbf{Test path} & \textbf{P0 + S0} & \textbf{P1 + S0} & \textbf{P0 + S1} & \textbf{P1 + S1}\\
+\midrule
+PyMISP only & 0/3 \enspace N1 & 3/3 \enspace N1 & 0/3 \enspace N1 & 3/3 \enspace N1\\
+Dictionary to STIX and back & 0/0 \enspace Event & 0/0 \enspace Event & 3/3 \enspace N1 & 3/3 \enspace N1\\
+Loaded object to STIX and back & 0/0 \enspace Event & 0/0 \enspace Event & 0/3 \enspace N1 & 3/3 \enspace N1\\
+\bottomrule
+\end{tabularx}\par}
+\tcaption{Table 4.}{Each cell gives matching links / returned rows and the Opinion subject. The input is 3/3 with N1. A cell of 0/0 means no rows returned. The first path does not invoke the converter.}
+
+\lead{Results.}
+All paths retained the two Notes and both Attributes under the stated checks. S0 dropped every Relationship and moved dissent to the Event. S1 restored the correct graph when given the dictionary directly. With P0 preloading the Event, S1 returned three links but each had the Event as source. P1 preserved the explicit Note source, allowing S1 to return all three links correctly. The order of operations explains why a successful converter test on a raw dictionary can coexist with a broken client workflow.
+
+Both exporters warned about unmapped text Attributes. Their values survived through a custom representation. The experiment tests one internal conversion convention. It provides no general guarantee for third-party STIX readers, access controls, or arbitrary MISP records.
+
+\lead{Reproducibility.}
+The \href{https://github.com/adulau/fimi-misp-paper}{companion repository} provides the comparison code, the pinned fixture location and digest, dependency versions, the two source revisions and expected outputs for all four configurations. The command \code{sh experiments/reproduce.sh} runs the comparison in a prepared environment. No MISP server or access to personal data is required.
+
+\newpage
+\section{What an analyst can deploy and verify}
+A library merge, a server's bundled revision and a site's enabled features are separate facts. The following snapshot distinguishes published definitions from implementation work still under review on 22 December 2026.
+
+{\small
+\begin{tabularx}{\linewidth}{@{}L{.27\linewidth}Y@{}}
+\toprule
+\textbf{Component} & \textbf{Status and operational consequence}\\
+\midrule
+Book and intake form~\cite{book,template} & Merged. Use the training cases or adapt the prompts to a private Event Report. Check template support on the target instance.\\
+Objects, tags and galaxies~\cite{objects,tax,galaxy} & Merged in their libraries. MISP \gh{MISP}{11437} refreshed a subset on \code{develop}. Verify exact templates and enabled namespaces locally.\\
+PyMISP~\cite{client} & Explicit Relationship source handling merged on the main branch. Check the client revision when loading flat records.\\
+Core review interface~\cite{overlay} & Open proposal. The optional overlay groups visible evidence and revisions using ordinary Analyst Data. The exercise works through native records without this interface.\\
+Core catalogue and JSON~\cite{core} & Open fixes address discovery of Attribute-only taxonomies and export of in-event links originating on Notes. Check the local catalogue and the recipient's stored records.\\
+STIX converter~\cite{converter} & Open proposal. S1 uses MISP-specific context for Relationships. Confirm receiver support before using this route for handover.\\
+\bottomrule
+\end{tabularx}\par}
+\tcaption{Table 5.}{Implementation snapshot. A merged data definition can be absent from an installed server. An imported tag can be visible even when its vocabulary is missing from the local catalogue.}
+
+\subsection{Event JSON and native synchronisation}
+Separate integration tests reported in the core changes~\cite{overlay,core} used two isolated MISP 3.0.1 installations. A JSON Event search with \code{includeAnalystData} exposed the two source links as reverse lookups on Attributes and omitted the revision link. Reimport stored the Notes and the correctly targeted Opinion but zero Relationships. A native Analyst Data push of a shareable copy preserved all six records when the Event and Attributes already existed at the destination.
+
+The proposed JSON change exports canonical outgoing links when the source Note and typed destination are both included in the filtered Event. The reported reimport then preserved all six records. A file missing the revision link requires a fresh authorised export or a separate transfer. These server results come from the cited integration reports, independently of the Python experiment in Table~4.
+
+\lead{Acceptance test.}
+Sign in as the intended recipient. Open N2, follow both citations and the revision arrow, then open N1 and locate the dissent. Test a restricted copy too. A successful transfer must preserve authorised links and withhold unauthorised material. Record which evidence the recipient can actually inspect.
+
+\newpage
+\section{Discussion}
+\subsection{Adopting another framework}
+Consider a partner that asks whether an apparent increase in reach reflects a change in platform access. The analyst can first document the two observation windows as separate collection-scope Objects. Record which languages and channels each covered and whether the same measurement provider supplied both estimates. A newly accessible channel can explain a larger count in the absence of a change in dissemination.
+
+If the partner later requires a comparable reach measure, define the population, unit, interval, collection method, exclusions and treatment of duplicate views before agreeing on a field. Look for an existing template that carries those meanings. Where a new template is justified, publish its identifier, version, valid values and an example with missing data. Compare exports from old and new clients. Retain the original label and definition where two frameworks disagree. Such a change could be piloted on a small set of cases before revisiting earlier observations.
+
+\subsection{Responsible sharing}
+Begin with an unpublished, organisation-only Event. Keep publication URLs out of automated detection feeds unless independently justified. Review correlation settings for sensitive text and personal identifiers. Retain only evidence necessary for the stated purpose, document its permitted use and set a review date~\cite{guide}. An assessor's access to original material conveys no permission to redistribute it. Check the Event Report, filenames and quoted passages for disclosures even if an underlying Attribute is withheld.
+
+A handover can legitimately be incomplete. Where permitted, explain that the recipient cannot inspect a source and qualify the assessment accordingly. If even the existence of a source is sensitive, use an approved summary or withhold the judgment. Never create an apparently independent public source merely to replace a restricted one.
+
+\subsection{Limits and evaluation}
+The fixture contains one correction, two source Attributes and a single dissent. It cannot evaluate competing revisions, cross-event access, translation quality, source independence in the field or the validity of an attribution. The reported counts are deterministic checks on one graph. They do not estimate a failure rate. The exercise also leaves open how much extra documentation analysts can sustain.
+
+A field evaluation could give independent teams the same cases with repeated reporting, disputed origins and restricted sources. Compare ordinary narrative handovers with the structured workflow. Measure correct recovery of the current judgment, provenance and dissent, erroneous claims of independence, completion time and unintended disclosure. Report disagreements separately for ambiguous cases.
+
+\section{Conclusion}
+The important correction in Lydora is small. Two publications still exist, but the desk can defend only one acquisition. MISP can preserve that distinction through a claim, a record of source use and an explicit revision. The practical test of any new framework is whether another authorised analyst can recover what changed, why it changed and which questions remain open.
+
+\newpage
+\begingroup
+\small
+\setlength{\parskip}{1pt}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4.5pt}
+\bibitem{review} Z. Gouliev and B. Spillane. The data-evidence problem in FIMI research: towards a shared evidence architecture. \emph{Frontiers in Communication} 11, 2006858, 2026.
+\href{https://doi.org/10.3389/fcomm.2026.2006858}{doi:10.3389/fcomm.2026.2006858}.
+
+\bibitem{book} MISP Project. \href{https://github.com/MISP/misp-book/blob/9b6b6acde6f5d293aee329a9e4e3a69342a7d4ff/disinformation/index.qmd}{MISP Book, disinformation chapter} and
+\href{https://github.com/MISP/misp-book/blob/1764dfc99cd5f7fb1c9e65badf1b210061a645d7/disinformation/examples/lydora-analyst-data.json}{Lydora Analyst Data fixture}. Changes \gh{misp-book}{438}, \gh{misp-book}{439} and \gh{misp-book}{430}, 2026.
+
+\bibitem{prov} L. Moreau and P. Missier, eds. \href{https://www.w3.org/TR/2013/REC-prov-dm-20130430/}{\emph{PROV-DM. The PROV Data Model}}. W3C Recommendation, 30 April 2013, section 5.2 on derivations.
+
+\bibitem{first} European External Action Service (EEAS).
+\href{https://www.eeas.europa.eu/sites/default/files/documents/2023/EEAS-DataTeam-ThreatReport-2023..pdf}{\emph{1st EEAS Report on Foreign Information Manipulation and Interference Threats. Towards a Framework for Networked Defence}}. February 2023.
+
+\bibitem{misp} C. Wagner, A. Dulaunoy, G. Wagener and A. Iklody. MISP: The Design and Implementation of a Collaborative Threat Intelligence Sharing Platform. \emph{ACM Workshop on Information Sharing and Collaborative Security}, pp.~49--56, 2016. \href{https://doi.org/10.1145/2994539.2994542}{doi:10.1145/2994539.2994542}.
+
+\bibitem{formats} MISP Project. \href{https://github.com/MISP/misp-rfc/tree/d251618603c24859e4f3f522f3c06091580f9bbc}{MISP standards and RFCs}. Core, object template, taxonomy and galaxy format specifications, revision \code{d251618}.
+
+\bibitem{objects} MISP Project. \href{https://github.com/MISP/misp-objects/tree/bd6d629db3c6a86ebadee91e6d00a228e7400579/objects}{MISP Objects}. Evidence use and collection scope \gh{misp-objects}{630}, source access \gh{misp-objects}{632}, statements and findings \gh{misp-objects}{635}, 2026.
+
+\bibitem{template} MISP Project. \href{https://github.com/MISP/misp-event-templates/blob/6840e147b2f912d1179e68740a06a7553772d5cb/templates/fimi-incident-review/definition.json}{FIMI incident review}. MISP Event Templates \gh{misp-event-templates}{6}, 2026.
+
+\bibitem{second} EEAS. \href{https://euvsdisinfo.eu/uploads/2026/02/EEAS-2nd-Report-on-FIMI-Threats-January-2024.pdf}{\emph{2nd EEAS Report on Foreign Information Manipulation and Interference Threats. A Framework for Networked Defence}}. January 2024.
+
+\bibitem{tax} MISP Project. \href{https://github.com/MISP/misp-taxonomies/tree/a7bf948a5cf631e1740505f63210412de80d4d64}{MISP Taxonomies}. FIMI evidence \gh{misp-taxonomies}{362}, FIMI exposure \gh{misp-taxonomies}{363} and investigative assessment \gh{misp-taxonomies}{365}, 2026.
+
+\bibitem{third} EEAS. \href{https://euvsdisinfo.eu/uploads/2026/01/EEAS-3rd-ThreatReport-March-2025-05-Digital-HD.pdf}{\emph{3rd EEAS Report on Foreign Information Manipulation and Interference Threats. Exposing the Architecture of FIMI Operations}}. March 2025.
+
+\bibitem{fourth} EEAS. \href{https://euvsdisinfo.eu/uploads/2026/03/EEAS-4th-Threat-Report_web-version.pdf}{\emph{4th EEAS Report on Foreign Information Manipulation and Interference Threats. Dismantling the FIMI House of Cards}}. March 2026.
+
+\bibitem{galaxy} MISP Project. \href{https://github.com/MISP/misp-galaxy/tree/088b5ea39bf8eba4bcc61593f83673f60c034b2e/clusters}{MISP Galaxy}. DISARM reference repair \gh{misp-galaxy}{1369}, EEAS activity sets \gh{misp-galaxy}{1371} and US election case groupings \gh{misp-galaxy}{1373}, 2026.
+
+\bibitem{disarm} DISARM Foundation. \href{https://github.com/DISARMFoundation/DISARMframeworks/blob/f1ac3b04ee17388d9ccc1ada5ad4ed1160f01fe0/generated_pages/techniques/T0099.003.md}{DISARM Frameworks, T0099.003, Impersonate Existing Organisation}. Definition at revision \code{f1ac3b0}.
+
+\bibitem{doj} R. S. Mueller III. \href{https://www.justice.gov/archives/sco/file/1373816/dl?inline=}{\emph{Report on the Investigation into Russian Interference in the 2016 Presidential Election}}. US Department of Justice, vol.~I, pp.~2, 14--50, March 2019.
+
+\bibitem{client} MISP Project. PyMISP \gh{PyMISP}{1533}. Preserve the source of a flattened Relationship. Tested revision \rev{PyMISP}{5ec0d3bf6e63ac433b159b38f0a2fddf55a85727}{5ec0d3b}, 2026.
+
+\bibitem{converter} MISP Project. misp-stix \gh{misp-stix}{150}. Preserve Analyst Relationships and the subjects of Notes and Opinions. Tested revision \rev{misp-stix}{5938591d4fc53a0da3bab019ba36b370d92888fa}{5938591}, 2026.
+
+\bibitem{stix} OASIS. \href{https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html}{\emph{STIX Version 2.1}}. OASIS Standard, 10 June 2021.
+
+\bibitem{overlay} MISP Project. MISP \gh{MISP}{11436}. Review evidence in an overlay using standard Analyst Data. Implementation and two-instance handover results, 2026.
+
+\bibitem{core} MISP Project. MISP \gh{MISP}{11440}, Event JSON export of Note-origin Relationships, and \gh{MISP}{11441}, loading Attribute-only taxonomies. Implementation and validation reports, 2026.
+
+\bibitem{guide} EEAS. \href{https://www.eeas.europa.eu/sites/default/files/documents/2024/EEAS-DataTeam-OsintGuidelines-04-Digital.pdf}{\emph{How to Detect and Analyse Identity-Based Disinformation/FIMI. A Practical Guide to Conduct Open Source Investigations}}. November 2024.
+\end{thebibliography}
+\endgroup
+\end{document}
