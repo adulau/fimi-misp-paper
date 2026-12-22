@@ -1,0 +1,52 @@
+{
+  "PyMISP": {
+    "attributes_exact": true,
+    "correct_links": 3,
+    "event_uuid": true,
+    "links_exact": true,
+    "notes_exact": true,
+    "opinion_exact": true,
+    "opinion_subjects": [
+      "Note"
+    ],
+    "rows": 3
+  },
+  "PyMISP then STIX": {
+    "attributes_exact": true,
+    "correct_links": 0,
+    "event_uuid": true,
+    "export_warnings": {
+      "f9f89d29-c190-5ddb-98a2-3435286a79fc": [
+        "MISP Attribute type text not mapped."
+      ]
+    },
+    "import_warnings": {},
+    "links_exact": false,
+    "notes_exact": true,
+    "opinion_exact": false,
+    "opinion_subjects": [
+      "Event"
+    ],
+    "rows": 0,
+    "stix_relationships": 0
+  },
+  "STIX": {
+    "attributes_exact": true,
+    "correct_links": 0,
+    "event_uuid": true,
+    "export_warnings": {
+      "f9f89d29-c190-5ddb-98a2-3435286a79fc": [
+        "MISP Attribute type text not mapped."
+      ]
+    },
+    "import_warnings": {},
+    "links_exact": false,
+    "notes_exact": true,
+    "opinion_exact": false,
+    "opinion_subjects": [
+      "Event"
+    ],
+    "rows": 0,
+    "stix_relationships": 0
+  }
+}
