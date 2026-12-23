@@ -1,8 +1,8 @@
 # Analysing foreign information manipulation and interference (FIMI) and disinformation with MISP
 
-**Alexandre Dulaunoy** · CIRCL, Luxembourg
+**Alexandre Dulaunoy** and **Cédric Bonhomme** · CIRCL, Luxembourg
 
-© 2026 Alexandre Dulaunoy. The manuscript, its original figures and the worked examples are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). See [LICENSE](LICENSE) for the legal text. The licence does not alter the rights attached to cited third-party material.
+© 2026 Alexandre Dulaunoy and Cédric Bonhomme. The manuscript, its original figures and the worked examples are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). See [LICENSE](LICENSE) for the legal text. The licence does not alter the rights attached to cited third-party material.
 
 MISP is an open-source platform for collecting, analysing and sharing threat intelligence. An analyst starts with an **Event**, a case file. The MISP standard describes how to exchange it in JSON. A partner can use stable identifiers to follow a correction back to the original assessment and the evidence it cites.
 
