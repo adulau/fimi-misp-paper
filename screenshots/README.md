@@ -1,6 +1,8 @@
 # Reviewing the Mueller exercises in MISP
 
-These screenshots were captured in Chromium on an isolated MISP 3.0.1 instance at [180fb7b](https://github.com/MISP/MISP/tree/180fb7beb8811fe1b79a8db3b749197e2832c5c9). A read-only analyst in the importing organisation opened both unpublished Events. All times shown as “minutes ago” refer to the training import. The report dates are in the records.
+A read-only analyst in the importing organisation opened both unpublished Events in Chromium on 23 December 2026. All screenshots, including the [Review walkthrough](review.md), show MISP 3.0.2 from [`develop` at `728a392`](https://github.com/MISP/MISP/tree/728a39298af766321467636aa48a60ff29471158) with the standard logo. Relative times refer to the training import. The report dates are in the records.
+
+The same Objects, fields and references were retrieved on the [release tag tested that day](../README.md#check-the-installation-before-reproducing-the-examples).
 
 ## Volume I · Follow the citations
 
