@@ -55,6 +55,7 @@ def compare(source, result):
         "opinion_exact": subjects == expected_subjects,
         "opinion_subjects": [item[1] for item in subjects],
         "rows": len(actual),
+        "relationship_sources": [item[1] for item in actual],
         "correct_links": len(set(actual) & set(expected)),
         "links_exact": actual == expected,
     }
