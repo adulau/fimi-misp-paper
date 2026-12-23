@@ -380,7 +380,7 @@ MISP stores the last reviewer and time locally for each record UUID and organisa
 A later timestamp on an Attribute, Object or Event Report puts it back under \textbf{Pending} as \textbf{Changed}. Editing a Note clears its marks. A synchronised edit dated before the local review can leave a record marked reviewed. Marking the Event covers only its own row. Marking the Mueller finding F1 covered all six fields of that Object.
 
 \lead{Working across many records.}
-The database counts and pages the queue separately from the open record. A synthetic Event with 1,100 standalone Attributes and one direct Note produced 1,102 rows including the Event, with eight on the first page and six on page 138. We marked the last Attribute, edited its comment and saw it return to \textbf{Pending}. The \href{https://github.com/adulau/fimi-misp-paper/blob/d9262ec8d6d45b07c98f3f0253b29468df2d2f0e/screenshots/review.md}{illustrated exercise} checks navigation and state changes. It measures neither latency nor maximum event size.
+The database counts and pages the queue separately from the open record. A synthetic Event with 1,100 standalone Attributes and one direct Note produced 1,102 rows including the Event, with eight on the first page and six on page 138. We marked the last Attribute, edited its comment and saw it return to \textbf{Pending}. The \href{https://github.com/adulau/fimi-misp-paper/blob/00ce3b5d4f6b32705345a432813d9599d303c4be/screenshots/review.md}{illustrated exercise} checks navigation and state changes. It measures neither latency nor maximum event size.
 
 \newpage
 \section{Discussion}
