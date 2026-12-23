@@ -64,43 +64,53 @@
 {\color{sea}\hrule height 1pt}
 \medskip
 \begin{abstract}
-Two reports can document the circulation of a notice yet rely on a single observation. How can an analyst correct the source count and preserve the reason for the change? We map European External Action Service guidance on foreign information manipulation and interference (FIMI) to MISP records and trace a correction through two Notes, an Opinion and three Relationships. On the MISP development build, the Review tab records which items an organisation has examined. That decision stays local. A live MISP exercise retrieves three distinct findings from the Mueller report. A second public case uses VIGINUM's account of Rokh Solis to show how the same comments bear differently on coordinated amplification and electoral effect. Object templates preserve sources and standards. Taxonomies make the conclusions searchable. In the synthetic correction exercise, PyMISP 3.0.0 returned three Relationships with the wrong source. The merged PyMISP fix restored all three links to their correct source. Both clients kept the dissent on the original Note. With either client, a STIX 2.1 round trip through misp-stix 2026.12.10 lost the links and moved the dissent to the Event. Shared definitions let analysts adapt MISP to new questions. Reliable handover requires checking which assertions and links each recipient can recover.
+When two news outlets reproduce a notice from the same archived page, how can an analyst show that there are two publications but only one documented source? MISP is an open-source threat intelligence platform where analysts collect evidence, compare assessments and share findings. We show how recent additions to MISP and its data libraries support a complete workflow for foreign information manipulation and interference (FIMI) and disinformation analysis, from recording a source to handing a corrected assessment to a partner. Analysts can trace shared sources, document gaps in collection, preserve dissent and see which records still need review. We apply European External Action Service guidance to a fictional water notice and test examples drawn from the Mueller report and VIGINUM's investigation of Rokh Solis. In the notice exercise, the tested MISP development build exported both assessments, the dissent and all three links in its native format while keeping review progress local. The updated Python client, PyMISP, also preserved the links. Conversion to STIX 2.1 and back through misp-stix 2026.12.10 lost all three and moved the dissent to the case as a whole.
 \end{abstract}
 \smallskip
 \section{What can the next analyst conclude?}
-At 09:35 a duty analyst reads two accounts of a water shutdown notice. At 10:05 the reporting desks disclose that they used the same archived page. Should the analyst retract the warning, revise the source count, or do both? The answer depends on which proposition the evidence supports. A capture can establish what appeared. Establishing who issued it and whether a shutdown is scheduled requires different checks.
+At 09:35 a duty analyst reads two accounts of a water shutdown notice. At 10:05 the reporting desks disclose that they used the same archived page. The analyst can count two publications and one documented capture. Who issued the notice and whether the shutdown will happen remain separate questions.
 
-Gouliev and Spillane's mapping review of 30 sources covering 24 instruments identifies a gap between sharing information and consistently assessing evidence across campaigns~\cite{review}. We turn three of their concerns into questions an analyst can check after exchange. Which sources share an origin? What could the collector observe? Which assessment did a reviewer dispute, and what replaced it?
+\subsection{What analysts need to hand over}
+Gouliev and Spillane's review of 30 sources covering 24 instruments identifies a gap between sharing information and consistently assessing evidence across campaigns~\cite{review}. An analyst taking over a case needs to know which reports share an origin, what the collector could inspect and why a colleague revised an assessment. Feedback on the MISP review workflow raised a further question. How can a team see what work remains when a reviewer has examined a claim and still disputes it?
 
-We use the MISP Book's fictional Lydora exercise~\cite{book} to separate observations from inferences, introduce framework-specific concepts and trace the sources of a correction. We examine published libraries and merged changes through 23 December 2026. We tested the Mueller and Rokh Solis examples with PyMISP and on a live MISP instance. Only Lydora enters the STIX exchange experiment. We measure transfer fidelity. The accuracy of human decisions remains an empirical question.
+\subsection{Why MISP fits this problem}
+A desk can keep the archived page, the two reports and the competing interpretations in one case file. It can link a correction to the original assessment, retain the objection on the disputed version and share the permitted evidence with another organisation. The recipient can trace the reasoning and reach a different conclusion. This is especially useful in FIMI investigations, where evidence that a message circulated may establish very little about who organised its spread or what effect it had.
 
-\subsection{Provenance and evidential weight}
-The W3C provenance model provides a vocabulary for entities, activities, agents and derivation~\cite{prov}. Two publications can be distinct entities with the same ancestor. That ancestry matters differently for a claim about circulation and a claim about independent verification. The desk needs two counts. How many outlets published it? How many separately acquired observations support it? We therefore treat one source's contribution to one judgment at a given time as the unit of analysis. A later correction can change the second count while leaving the first intact.
+We follow the MISP Book's fictional Lydora exercise~\cite{book}. Drawing on the W3C model of provenance and derivation~\cite{prov}, we examine one source's contribution to one judgment at a time. We also tested the Mueller and Rokh Solis cases on a live MISP instance. Only Lydora enters the conversion experiment. Our assessment covers changes through 23 December 2026.
 
 \newpage
-\section{From an analytical question to a record}
-The European External Action Service (EEAS) describes FIMI in terms of coordinated, intentional and manipulative behaviour with potential harm to values or political processes. Its definition of disinformation focuses on false or misleading information disseminated for gain or deliberate deception, with potential public harm~\cite[p.~4]{first}. A genuine document can be used manipulatively. An incorrect service announcement can arise from an ordinary mistake. At intake, the desk may have evidence for neither intent nor a foreign connection. Both investigations can start with the same observation record.
+\section{A short guide to MISP and its standard format}
+The European External Action Service (EEAS) describes FIMI as intentional, coordinated manipulation with potential harm to values or political processes. Disinformation involves false or misleading information spread for gain or deliberate deception, with potential public harm~\cite[p.~4]{first}. A genuine document can be used manipulatively. A false notice can be an honest mistake. An analyst can begin recording either before intent or foreign involvement is known.
 
-\subsection{Which part of MISP carries which assertion?}
-MISP is an open-source platform for collaborative threat intelligence sharing~\cite{misp}. Its published formats cover core JSON, object templates, taxonomies and galaxies~\cite{formats}. We use \emph{MISP standard} to mean this family of open specifications. Analyst Data, reporting forms and local review state are implementation facilities. Availability in a particular client or server must be checked separately.
+\subsection{How a case travels between teams}
+MISP lets analysts work on the same case and control which partners can see it~\cite{misp}. They start a case file called an \textbf{Event}. An \textbf{Attribute} records a single value such as a web address. An \textbf{Object} groups related Attributes, such as the address, time and text of a page capture. An \textbf{Event Report} tells the story and can point readers to those records.
+
+The \emph{MISP standard} is a family of open specifications~\cite{formats}. The core format describes how to exchange an Event as JSON (JavaScript Object Notation), a structured text format. A universally unique identifier (UUID) lets two systems refer to the same record even if their local numbers differ. Object templates define which fields belong together. Taxonomies supply consistent labels. Galaxies give shared concepts, such as named techniques, their own identifiers. Teams can therefore add FIMI concepts while retaining the same Event format. Support for Analyst Data and the local Review tab depends on the software version (Section~10).
 
 {\small
 \begin{tabularx}{\linewidth}{@{}L{.26\linewidth}Y Y@{}}
 \toprule
-\textbf{Analyst's task} & \textbf{Representation} & \textbf{Meaning in this case} \\
+\textbf{Analyst's task} & \textbf{MISP record} & \textbf{Example or question}\\
 \midrule
-Bound the inquiry & Event with distribution controls and an Event Report & The desk's working file and dated narrative. Several incidents may later be compared.\\
-Record an observation & Attribute with a type, value and unique identifier (UUID), or a templated Object grouping Attributes & A publication URL, a capture time and an archived extract have different evidential roles.\\
-Describe a connection & Object Reference with a named relation from an Object to an Object or Attribute & A review of a passage can point to its source and to the judgment it informs.\\
-Index a question & Taxonomy machine tag on a particular Attribute & The desk can retrieve assessments of authenticity without asserting a verdict.\\
-Identify a recurring concept & Galaxy cluster value with a UUID, references and aliases & A common behavioural technique can be recognised across investigations.\\
-Record dissent and revision & Analyst Data records with their own UUIDs, subjects and distribution & A Note expresses a judgment. An Opinion addresses that Note. A Relationship points from the correction to the original.\\
+Keep the case private & Event and distribution settings & Start within the analyst's organisation.\\
+Preserve a source & Text Attribute or page capture Object & What appeared, where and when?\\
+Connect records & Object Reference such as \code{cites} & Which passage informs this judgment?\\
+Find similar questions & Taxonomy tag on a judgment Attribute & Retrieve assessments of authenticity, whatever the conclusion.\\
+Compare behaviour & Galaxy cluster identified by UUID & Has another case used the same impersonation technique?\\
+Preserve disagreement & Analyst Data comprising Notes, Opinions and Relationships & A Note expresses a judgment. An Opinion can dispute it. A later Note links back to the original.\\
 \bottomrule
 \end{tabularx}\par}
-\tcaption{Table 1.}{A division of labour among MISP records. The last three rows describe different kinds of assertions about the same underlying material.}
+\tcaption{Table 1.}{How a desk builds a case. Analysts can start with one observation and add structure as new questions arise.}
 
-\subsection{Use the smallest record that answers the question}
-A field team can begin with a private Event, a text Attribute and a dated Note. A desk comparing dozens of sources benefits from typed Objects and repeatable fields. A report should give a reader the conclusion and its limits, with references to the underlying records. Keep one authoritative assessment per version if several views display it. Otherwise a copy in prose can silently remain current after the structured record changes.
+\subsection{Reading an Event without the interface}
+The first Attribute in the Lydora Event~\cite{book} records a single observation.
+\begin{flushleft}
+\footnotesize\ttfamily
+\{ "uuid": "695d0217-718b-5fa7-944d-2fbd6adee6b0", "category": "Other",\\
+\hspace*{1em}"type": "text", "distribution": "0", "to\_ids": false, "disable\_correlation": true,\\
+\hspace*{1em}"value": "C1 \textemdash{} Lydora archive extract, 09:20 UTC. The water notice appeared on the page." \}
+\end{flushleft}
+Here, \code{distribution} limits the record to the organisation. The desk has disabled intrusion detection use and automatic correlation for this text. An analyst can still cite this observation by UUID. Figure~1 shows how the correction does so.
 
 \newpage
 \section{A correction that preserves the disagreement}
@@ -338,23 +348,23 @@ The \href{https://github.com/adulau/fimi-misp-paper/tree/b77867b56e88731795a78f9
 
 \newpage
 \section{What an analyst can deploy and verify}
-The MISP \href{https://github.com/MISP/MISP/tree/4fc693ef8be11e55b1b1023aafeb7c6efcfe5717}{\code{v3.0.2} tag at \code{4fc693e}} lacks the Review tab and the Event JSON change described below. Both are present on \href{https://github.com/MISP/MISP/tree/9a035b047629b90918fffee7c63a20b1a791abb8}{\code{develop} at \code{9a035b0}}. The public Events were readable on that build even though its libraries lacked the investigative templates. Check separately whether analysts can create the same Objects locally.
+The MISP \href{https://github.com/MISP/MISP/tree/4fc693ef8be11e55b1b1023aafeb7c6efcfe5717}{\code{v3.0.2} tag at \code{4fc693e}} lacks the Review tab and the Event JSON change described below. Both are available on \href{https://github.com/MISP/MISP/tree/9a035b047629b90918fffee7c63a20b1a791abb8}{\code{develop} at \code{9a035b0}}. We could read the imported Objects on that build. To create new ones, install the investigative templates separately.
 
 {\small
 \begin{tabularx}{\linewidth}{@{}L{.27\linewidth}Y@{}}
 \toprule
-\textbf{Component} & \textbf{What to check on the installed system}\\
+\textbf{Analyst's question} & \textbf{What the team can do in MISP}\\
 \midrule
-Book and intake form~\cite{book,template} & Neither checkout includes the FIMI intake form. Load the cited Event template or copy its prompts into a private Event Report.\\
-Objects and tags~\cite{objects,tax} & For data entry, install the cited Object templates. The \href{https://github.com/MISP/MISP/blob/9a035b047629b90918fffee7c63a20b1a791abb8/app/Model/Taxonomy.php\#L63-L73}{catalogue updater} skips Attribute-only taxonomies. Imported tags were searchable by exact name.\\
-Galaxy~\cite{galaxy,rokh} & Neither checkout includes \code{fimi-ims}. Load the cited catalogue to look up a set by UUID. The exercises work without it.\\
-Analyst Data~\cite{book} & Record the correction in a new Note. Give each Relationship a source, verb and destination. Attach the Opinion to the assessment it addresses.\\
-Event Review~\cite{queue} & Enable \code{MISP.event\_evidence\_review} after applying the database migrations. It defaults to off. A mark records work done by one organisation on this instance.\\
-Event JSON~\cite{core} & Request JSON with \code{includeAnalystData}. Check the source, verb and destination of each returned Relationship.\\
-PyMISP and STIX~\cite{client,converter} & Check the client revision and the conversion path separately. Table~4 shows where this example loses the subject of dissent.\\
+What should we collect? & Use the FIMI incident review prompts to record the question, source and observation window. Load the Event template separately or copy its prompts into a private Event Report~\cite{book,template}.\\
+Do two reports count twice? & Use \code{evidence-use} to link each report to a judgment and record any shared origin. Use \code{collection-scope} to distinguish missing access from a search with no results~\cite{objects}.\\
+What does this finding establish? & Keep the authority's finding separate from the analyst's judgment. Search for the exact conclusion tag. The \href{https://github.com/MISP/MISP/blob/9a035b047629b90918fffee7c63a20b1a791abb8/app/Model/Taxonomy.php\#L63-L73}{catalogue updater} skips Attribute-only taxonomies, so check imported tags directly~\cite{tax}.\\
+Have we seen this activity before? & Load \code{fimi-ims} separately and look up a set by UUID across cases. Check the evidence for any attribution independently~\cite{galaxy,rokh}.\\
+Which assessment did the reviewer dispute? & Write a new Note, link it to the old one with \code{supersedes} and leave the Opinion attached to the assessment it disputes~\cite{book}.\\
+What still needs review? & After database migration, enable \code{MISP.event\_evidence\_review} (off by default). Filter pending records and mark work completed for the local organisation~\cite{queue}.\\
+What can a partner verify? & Export Event JSON with \code{includeAnalystData}. Resolve the links in the recipient's copy~\cite{core}. Check any conversion separately against Table~4~\cite{client,converter}.\\
 \bottomrule
 \end{tabularx}\par}
-\tcaption{Table 5.}{Deployment checks for the examples as of 23 December 2026. The Mueller exercise tests local retrieval. Lydora tests the preservation of a correction.}
+\tcaption{Table 5.}{From intake to handover. The rows combine the evidence requirements in the mapping review~\cite{review} with practical questions raised during development of the Review tab.}
 
 \subsection{What changed in Event JSON?}
 The integration test reported in MISP \gh{MISP}{11440}~\cite{core} used two isolated MISP 3.0.1 installations. Before the fix, an Event search with \code{includeAnalystData} exposed the two source links only as reverse lookups on Attributes and omitted the revision link. Reimport stored zero Relationships.
@@ -366,9 +376,9 @@ Resolve both endpoints by type and UUID. N2 should have two \code{supported-by} 
 
 \newpage
 \subsection{How can a desk finish reviewing a claim it disputes?}
-The Lydora desk can finish examining the initial assessment N1 and still disagree with it. An Opinion of 15 records the dissent. \textbf{Mark as reviewed} records that the organisation has examined N1. Another organisation makes its own decision~\cite{queue}.
+Analyst feedback during development highlighted two practical needs. Show pending items alongside the evidence and keep the case open when the reviewer clicks outside the list. The tested build provides a dedicated \textbf{Review} tab~\cite{queue}. Filter the queue by Attribute or Object type, select pending or reviewed records and open one beside the list. Separate buttons add a Note, an Opinion or a Relationship.
 
-We tested the \textbf{Review} tab on an isolated MISP \code{develop} instance at \code{9a035b0} (version file 3.0.2). The Event, two Attributes and two Notes all started \textbf{Pending} despite the existing Opinion and Relationships. We chose \textbf{All} in the Note row, opened N1 and marked it reviewed.
+On MISP \code{develop} at \code{9a035b0}, the Event, two Attributes and two Notes all started \textbf{Pending}. We chose \textbf{All} in the Note row, opened N1 and selected \textbf{Mark as reviewed}. The Opinion of 15 still disputed N1. The next pending Note opened automatically.
 
 \begin{center}
 \includegraphics[width=\linewidth]{screenshots/review-lydora-panel.png}
@@ -402,7 +412,7 @@ The Mueller and Rokh Solis exercises encode public reports. We did not independe
 A field evaluation could give independent teams the same cases with repeated reporting, disputed origins and restricted sources. Compare ordinary narrative handovers with the structured workflow. Measure correct recovery of the current judgment, provenance and dissent, erroneous claims of independence, completion time and unintended disclosure. Report disagreements separately for ambiguous cases.
 
 \section{Conclusion}
-The important correction in Lydora is small. Two publications still exist, but the desk can defend only one acquisition. MISP can preserve that distinction through a claim, a record of source use and an explicit revision. In the Mueller exercises, it preserves the scope of each finding. In Rokh Solis, it shows how one observation can carry different weight for two judgments. The practical test of any new framework is whether another authorised analyst can recover what changed, why it changed and which questions remain open.
+The tested MISP build and the cited libraries now support a complete FIMI and disinformation analysis workflow from intake through assessment, review, correction and handover. In Lydora, an authorised recipient can trace two publications to one capture, read the objection to the first assessment and inspect the correction. The same approach distinguishes a public finding from an analyst's interpretation in the Mueller case and coordinated activity from electoral effect in Rokh Solis. For this workflow, use native MISP exchange and verify the links on receipt. The tested STIX conversion loses them.
 
 \newpage
 \begingroup
