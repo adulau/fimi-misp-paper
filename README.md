@@ -4,9 +4,11 @@
 
 © 2026 Alexandre Dulaunoy. The manuscript, its original figures and the worked examples are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). See [LICENSE](LICENSE) for the legal text. The licence does not alter the rights attached to cited third-party material.
 
-This preprint follows the fictional Lydora water notice from a duty desk's first assessment through correction and handover. The paper maps EEAS questions to MISP records and tests whether another reader can identify the evidence for the correction and the subject of a reviewer's dissent.
+MISP is an open-source platform for collecting, analysing and sharing threat intelligence. An analyst starts with an **Event**, a case file. The MISP standard describes how to exchange it in JSON. A partner can use stable identifiers to follow a correction back to the original assessment and the evidence it cites.
 
-The [manuscript](main.tex) covers published libraries and merged changes through 23 December 2026. It distinguishes development revisions from packaged releases. The Mueller and [Rokh Solis](#explore-rokh-solis) exercises use public report passages and can be imported into a private training instance.
+The [paper](main.tex) shows how the tested MISP build and its data libraries support a complete workflow for foreign information manipulation and interference (FIMI) and disinformation analysis. In the fictional Lydora case, two outlets reproduce one archived notice. The desk can document that shared origin, retain a reviewer's dissent, track unfinished work locally and hand the corrected assessment to an authorised recipient.
+
+**New to MISP?** Start with section 2 for a record from the case in JSON. Table 5 in section 10 connects seven questions from collection through handover to the relevant MISP features. The Mueller and [Rokh Solis](#explore-rokh-solis) exercises use public reports. Section 9 explains why the tested STIX conversion loses links that the native MISP exchange preserves.
 
 ## Check the installation before reproducing the examples
 
