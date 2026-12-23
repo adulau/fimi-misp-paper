@@ -270,13 +270,13 @@ A source can apply a test and find that the evidence falls short, or it can expr
 \findingcard{f1}{F1\enspace Interference}{Volume~I, p.~35. The Office found interference through the IRA social media campaign established. Read the finding with the proposition it qualifies.}
 \findingcard{f2}{F2\enspace Coordination}{Volume~I, p.~2. The Office applied its agreement test and did not establish coordination. This outcome leaves open the possibility of relevant evidence.}
 \findingcard{f3}{F3\enspace An undecided question}{Volume~II, pp.~1--2, 182. The Office declined to make a traditional prosecutorial judgment. It drew no ultimate conclusion about obstruction of justice and expressly declined to exonerate the President.}
-\tcaption{Figure 3.}{Finding Attributes seen by a read-only analyst in MISP 3.0.2 (\href{https://github.com/MISP/MISP/tree/728a39298af766321467636aa48a60ff29471158}{\code{develop} at \code{728a392}}). The cards paraphrase the report. Relative times refer to the training import.}
+\tcaption{Figure 3.}{Finding Attributes seen by a read-only analyst in MISP 3.0.2 (\href{https://github.com/MISP/MISP/tree/3d474892e77037c234e23d0b4bd9afac4cbd884a}{\code{v3.0.2} at \code{3d47489}}). The cards paraphrase the report. Relative times refer to the training import.}
 
 \lead{J2. Check the proposed summary.}
 Would a summary describing the report as exoneration be accurate? The final passage rules out that reading. Two \code{evidence-use} Objects describe J2. One references the introduction as context. The other references the conclusion as support. Both carry \code{shared-origin} because the same Office produced both passages in one report.
 
 \lead{Live test.}
-We imported both unpublished, organisation-only Events on the \code{v3.0.2} tag (\code{c324d48}) with its bundled Object templates. A read-only analyst retrieved all eight Objects, 40 Attributes and eight Object References through the Event view and JSON search. Exact tag searches returned F1, F2 and F3 for their respective conclusions and no match for \code{refuted}. Repeating these checks on \code{develop} at \code{728a392} gave the same results.
+We imported both unpublished, organisation-only Events on the \code{v3.0.2} tag (\code{3d47489}) with its bundled Object templates. A read-only analyst retrieved all eight Objects, 40 Attributes and eight Object References through the Event view and JSON search. Exact tag searches returned F1, F2 and F3 for their respective conclusions and no match for \code{refuted}. Repeating these checks on \code{develop} at \code{728a392} gave the same results.
 
 \newpage
 \section{Rokh Solis and the French municipal elections}
@@ -348,7 +348,7 @@ The \href{https://github.com/adulau/fimi-misp-paper/tree/b77867b56e88731795a78f9
 
 \newpage
 \section{What an analyst can deploy and verify}
-The \href{https://github.com/MISP/MISP/releases/tag/v3.0.2}{MISP 3.0.2 release notes} describe Event Review and more complete Event JSON exports. When we tested the tag on 23 December 2026, it pointed to \href{https://github.com/MISP/MISP/tree/c324d48a5625631bc7854810b2375446f08a1813}{\code{c324d48}}, which lacked both changes. A \href{https://github.com/MISP/MISP/commit/3d474892e77037c234e23d0b4bd9afac4cbd884a}{subsequent version correction} on the \code{3.0} branch changed only the displayed version from 3.0.1 to 3.0.2. We verified both features on \href{https://github.com/MISP/MISP/tree/728a39298af766321467636aa48a60ff29471158}{\code{develop} at \code{728a392}}. Both builds bundled the investigative Object templates, taxonomies and galaxy entries.
+The \href{https://github.com/MISP/MISP/releases/tag/v3.0.2}{MISP 3.0.2 release notes} describe Event Review and more complete Event JSON exports. We tested the \href{https://github.com/MISP/MISP/tree/3d474892e77037c234e23d0b4bd9afac4cbd884a}{\code{v3.0.2} tag at \code{3d47489}} and \href{https://github.com/MISP/MISP/tree/728a39298af766321467636aa48a60ff29471158}{\code{develop} at \code{728a392}} on 23 December 2026. Both displayed 3.0.2 and bundled the investigative Object templates, taxonomies and galaxy entries. Only the development build provided the Review tab and exported all three links in the Lydora case.
 
 {\small
 \begin{tabularx}{\linewidth}{@{}L{.27\linewidth}Y@{}}
@@ -367,7 +367,7 @@ What can a partner verify? & Export Event JSON with \code{includeAnalystData}. R
 \tcaption{Table 5.}{Analyst tasks on MISP 3.0.2 (\code{728a392}). Before sharing a case, check the Review setting and verify the exported links on the installed build.}
 
 \subsection{What changed in Event JSON?}
-We requested Lydora through \code{/events/restSearch} with \code{includeAnalystData}. On \code{c324d48}, the two source links appeared only as reverse lookups on Attributes. The link to the earlier Note was missing. On \code{728a392}, the same search returned all three outgoing links from N2.
+We requested Lydora through \code{/events/restSearch} with \code{includeAnalystData}. On \code{3d47489}, the two source links appeared only as reverse lookups on Attributes. The link to the earlier Note was missing. On \code{728a392}, the same search returned all three outgoing links from N2.
 
 The updated exporter follows visible replies by parent type and UUID~\cite{core}. The separate two-instance test in MISP \gh{MISP}{11440} recovered all six records after reimport via \code{/events/add}. A Relationship may point outside the export. An older file missing a link requires a fresh export or a separate transfer.
 
@@ -392,7 +392,7 @@ MISP stores the last reviewer and time locally for each record UUID and organisa
 A later timestamp on an Attribute, Object or Event Report puts it back under \textbf{Pending} as \textbf{Changed}. Editing a Note clears its marks. A synchronised edit dated before the local review can leave a record marked reviewed. Marking the Event covers only its own row. Marking the Mueller finding F1 covered all six fields of that Object.
 
 \lead{Working across many records.}
-The database counts and pages the queue separately from the open record. A synthetic Event with 1,100 standalone Attributes and one direct Note produced 1,102 rows including the Event, with eight on the first page and six on page 138. We marked the last Attribute, edited its comment and saw it return to \textbf{Pending}. The \href{https://github.com/adulau/fimi-misp-paper/blob/f9940da1d1b319d2fd3a314870faa1494e116fc8/screenshots/review.md}{illustrated exercise} checks navigation and state changes. It measures neither latency nor maximum event size.
+The database counts and pages the queue separately from the open record. A synthetic Event with 1,100 standalone Attributes and one direct Note produced 1,102 rows including the Event, with eight on the first page and six on page 138. We marked the last Attribute, edited its comment and saw it return to \textbf{Pending}. The \href{https://github.com/adulau/fimi-misp-paper/blob/5b961bd2053caed8cd5db2ab58a86ca10dc6379c/screenshots/review.md}{illustrated exercise} checks navigation and state changes. It measures neither latency nor maximum event size.
 
 \newpage
 \section{Discussion}

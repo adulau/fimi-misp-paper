@@ -16,12 +16,12 @@ The [MISP 3.0.2 release notes](https://github.com/MISP/MISP/releases/tag/v3.0.2)
 
 | Source tested | Version displayed | Review tab | Lydora Event JSON search with Analyst Data |
 | --- | --- | --- | --- |
-| [`v3.0.2` at `c324d48`](https://github.com/MISP/MISP/tree/c324d48a5625631bc7854810b2375446f08a1813) | [3.0.1](https://github.com/MISP/MISP/blob/c324d48a5625631bc7854810b2375446f08a1813/VERSION.json) | Absent | Two reverse links on Attributes. No outgoing Relationships on the correction. |
+| [`v3.0.2` at `3d47489`](https://github.com/MISP/MISP/tree/3d474892e77037c234e23d0b4bd9afac4cbd884a) | [3.0.2](https://github.com/MISP/MISP/blob/3d474892e77037c234e23d0b4bd9afac4cbd884a/VERSION.json) | Absent | Two reverse links on Attributes. No outgoing Relationships on the correction. |
 | [`develop` at `728a392`](https://github.com/MISP/MISP/tree/728a39298af766321467636aa48a60ff29471158) | [3.0.2](https://github.com/MISP/MISP/blob/728a39298af766321467636aa48a60ff29471158/VERSION.json) | Available after migration and opt-in | Both Notes, the Opinion on N1 and all three outgoing Relationships from N2. |
 
-After the live test, [`3d47489`](https://github.com/MISP/MISP/commit/3d474892e77037c234e23d0b4bd9afac4cbd884a) on the `3.0` branch corrected the version to 3.0.2. A comparison with `c324d48` shows that only `VERSION.json` changed. The Review tab and the updated exporter require additional code. The table records the two builds actually run.
+The [version correction](https://github.com/MISP/MISP/commit/3d474892e77037c234e23d0b4bd9afac4cbd884a) moved the release from [`c324d48`](https://github.com/MISP/MISP/tree/c324d48a5625631bc7854810b2375446f08a1813), which displayed 3.0.1, to `3d47489`. Only `VERSION.json` changed. We repeated the imports, read-only searches and Lydora export on the corrected tag and captured the Objects tab there.
 
-Both checkouts pin the same four libraries under `app/files`. Administrators can update them independently. A bundled definition still needs to be loaded into the instance before analysts can select it.
+Both checkouts pin the same revisions of the four libraries below under `app/files`. Administrators can update them independently. A bundled definition still needs to be loaded into the instance before analysts can select it.
 
 | Library | Pinned revision | Coverage of these exercises |
 | --- | --- | --- |
@@ -30,7 +30,7 @@ Both checkouts pin the same four libraries under `app/files`. Administrators can
 | Galaxy | [5b0c8b8](https://github.com/MISP/misp-galaxy/tree/5b0c8b8b546c12076e38c988ef0dddb84fd5031f/clusters) | Includes the `fimi-ims` catalogue with Rokh Solis. |
 | Event templates | [9ed997a](https://github.com/MISP/misp-event-templates/tree/9ed997a05d2db71c93c2c37f832e2859eb1c5f8d/templates) | Load the [FIMI incident review form](https://github.com/MISP/misp-event-templates/blob/6840e147b2f912d1179e68740a06a7553772d5cb/templates/fimi-incident-review/definition.json) separately or use its prompts in an Event Report. |
 
-The Galaxy entries, intake form and exposure taxonomy are optional for the public-report Events. On both revisions the [catalogue updater](https://github.com/MISP/MISP/blob/c324d48a5625631bc7854810b2375446f08a1813/app/Model/Taxonomy.php#L63-L73) skips taxonomies restricted to Attributes. We tested exact searches for imported tags. Availability in a menu is a separate check.
+The Galaxy entries, intake form and exposure taxonomy are optional for the public-report Events. On both revisions the [catalogue updater](https://github.com/MISP/MISP/blob/3d474892e77037c234e23d0b4bd9afac4cbd884a/app/Model/Taxonomy.php#L63-L73) skips taxonomies restricted to Attributes. We tested exact searches for imported tags. Availability in a menu is a separate check.
 
 ## Follow the Lydora correction
 
@@ -83,7 +83,7 @@ Follow J1’s three `cites` Object References. All three lead to material in the
 
 ![The MISP Objects tab showing the three outgoing citations from the reviewing analyst’s judgment](screenshots/citations.png)
 
-We loaded the bundled Object templates and imported both unpublished Events with `POST /events/add` on [`v3.0.2` at `c324d48`](https://github.com/MISP/MISP/tree/c324d48a5625631bc7854810b2375446f08a1813). A Read Only account in the same organisation retrieved each Event through `GET /events/view/{uuid}` and `POST /events/restSearch` with JSON output and an Event ID filter. We repeated the retrievals and exact Attribute searches on [`develop` at `728a392`](https://github.com/MISP/MISP/tree/728a39298af766321467636aa48a60ff29471158). Both builds gave the results below. The [Objects screenshots](screenshots/README.md) and [Review screenshots](screenshots/review.md) both show MISP 3.0.2 at `728a392`.
+We loaded the bundled Object templates and imported both unpublished Events with `POST /events/add` on [`v3.0.2` at `3d47489`](https://github.com/MISP/MISP/tree/3d474892e77037c234e23d0b4bd9afac4cbd884a). A Read Only account in the same organisation retrieved each Event through `GET /events/view/{uuid}` and `POST /events/restSearch` with JSON output and an Event ID filter. We repeated the retrievals and exact Attribute searches on [`develop` at `728a392`](https://github.com/MISP/MISP/tree/728a39298af766321467636aa48a60ff29471158). Both builds gave the results below. The [Objects screenshots](screenshots/README.md) show the release. The [Review screenshots](screenshots/review.md) show the development build.
 
 | Event | Objects | Attributes including Object fields | Directed Object References | Tags on Attributes |
 | --- | ---: | ---: | ---: | ---: |
@@ -138,7 +138,7 @@ compare(source, json.loads(loaded.to_json()))
 PY
 ~~~
 
-The PyMISP round trip and read-only retrievals on both `c324d48` and `728a392` matched eight Objects, 40 Attributes, ten directed references and the five tags on F4, J3 and J4. All Attributes have IDS use and correlation disabled. The same read-only account used for the Mueller examples found only F4 for `established` and no matches for `not-established`, `no-determination` or `refuted`.
+The PyMISP round trip and read-only retrievals on both `3d47489` and `728a392` matched eight Objects, 40 Attributes, ten directed references and the five tags on F4, J3 and J4. All Attributes have IDS use and correlation disabled. The same read-only account used for the Mueller examples found only F4 for `established` and no matches for `not-established`, `no-determination` or `refuted`.
 
 To repeat the server check, use either checkout from the Mueller test. Import the file as an unpublished, organisation-only Event on a private training instance. Before any local enrichment, compare a single JSON export with `python3 experiments/compare_event.py examples/rokh-solis.json /path/to/rokh-solis-export.json`.
 
