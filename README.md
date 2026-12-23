@@ -18,6 +18,16 @@ In the [synthetic Event](https://github.com/MISP/misp-book/blob/1764dfc99cd5f7fb
 
 For Event JSON, [MISP #11440](https://github.com/MISP/MISP/pull/11440) merged into [`develop` at e22d39b](https://github.com/MISP/MISP/commit/e22d39b7b2b873308b9937c0ed74727841eb5421). Check that the sending instance includes the change and request Analyst Data with `includeAnalystData` when using `/events/restSearch`. Only links whose endpoints are both present in the filtered Event qualify. The reported two-instance test recovered all six records after reimport. The [Table 4 experiment](#reproduce-table-4) tests PyMISP and STIX separately without a MISP server.
 
+### Review work within your organisation
+
+The [Review tab](screenshots/review.md) is in MISP [`develop` at 9a035b0](https://github.com/MISP/MISP/commit/9a035b047629b90918fffee7c63a20b1a791abb8) (version file 3.0.2). Use this commit to reproduce the checks. The version number alone does not identify the tested code. After applying the database migrations, enable `MISP.event_evidence_review` in Server Settings. It defaults to off.
+
+In Lydora, select **All** in the **Note** row. Open N1 and read the Opinion, then choose **Mark as reviewed**. The tab advances to N2. Follow **Earlier versions** to see why the first assessment was disputed. The mark records that your organisation examined N1 on this instance. It conveys no agreement and stays out of exports and synchronisation.
+
+[![Review tab showing one reviewed Note and one pending correction, with two sources and the earlier assessment](screenshots/review-lydora-panel.png)](screenshots/review.md)
+
+The [screenshot walkthrough](screenshots/review.md) also covers Object fields, changed records and a reproducible 1,100-Attribute pagination check.
+
 ## Explore the Mueller report examples
 
 ### Volume I and the distinction between interference and coordination
@@ -43,13 +53,15 @@ Follow J1’s three `cites` Object References. All three lead to material in the
 2. Open the intelligence judgment (J2). It asks whether a summary can fairly describe the report as exoneration. Follow its `cites` reference to F3.
 3. Inspect the two `evidence-use` Objects. Each `describes` J2 and `references` a passage recorded as a text Attribute. The introduction supplies context and the conclusion directly supports the reading. Both uses mark `shared-origin`. Counting two links as independent corroboration would double-count the report.
 
-### Live results on 22 December 2026
+### Live results on 22 and 23 December 2026
 
 [Open the screenshot walkthrough](screenshots/README.md) to see all four Objects in each exercise.
 
 ![The MISP Objects tab showing the three outgoing citations from the reviewing analyst’s judgment](screenshots/citations.png)
 
 A site administrator imported the two files through `POST /events/add` on an isolated [MISP 3.0.1 development snapshot](https://github.com/MISP/MISP/tree/180fb7beb8811fe1b79a8db3b749197e2832c5c9) with PHP 8.4.29, MariaDB 11.4.14 and Redis 7.4.12. We loaded the object and taxonomy library revisions linked above. A separate Read Only account in the same organisation retrieved each Event through `GET /events/view/{uuid}` and `POST /events/restSearch` with JSON output and an Event ID filter. The checked fields matched both responses.
+
+On 23 December we repeated both imports, read-only retrievals and exact tag searches on [`develop` at 9a035b0](https://github.com/MISP/MISP/commit/9a035b047629b90918fffee7c63a20b1a791abb8). Both builds gave the results below. The [Objects screenshots](screenshots/README.md) show the original run. The [Review screenshots](screenshots/review.md) show the repeat run.
 
 | Event | Objects | Attributes including Object fields | Directed Object References | Tags on Attributes |
 | --- | ---: | ---: | ---: | ---: |
@@ -61,7 +73,7 @@ All 40 Attributes had IDS use and correlation disabled. Searches through `POST /
 Two implementation details matter for reproduction.
 
 - The source files use `object_uuid` for the originating Object. The server returned `source_uuid`. The checker requires either spelling to identify the enclosing Object and rejects inconsistent sources.
-- The catalogue update on this build skipped the Attribute-only namespaces, although tags imported with the Events were visible and searchable. The test covers local retrieval of imported records. It makes no claim about tag discovery on other builds or synchronisation across organisations.
+- The catalogue update on the original 3.0.1 build skipped the Attribute-only namespaces, although tags imported with the Events were visible and searchable. The test covers local retrieval of imported records. It makes no claim about tag discovery on other builds or synchronisation across organisations.
 
 ### Check a local import
 
@@ -107,20 +119,20 @@ compare(source, json.loads(loaded.to_json()))
 PY
 ~~~
 
-The local comparison matched eight Objects, 40 Attributes, ten directed references and the five tags on F4, J3 and J4. All Attributes have IDS use and correlation disabled. This case was tested with PyMISP only. The live results above apply to the Mueller Events.
+The PyMISP round trip and both live retrievals on `develop` at `9a035b0` matched eight Objects, 40 Attributes, ten directed references and the five tags on F4, J3 and J4. All Attributes have IDS use and correlation disabled. The same read-only account used for the Mueller examples found only F4 for `established` and no matches for `not-established`, `no-determination` or `refuted`.
 
-For an optional server check, use the same object and taxonomy revisions as the Mueller examples. Import the file as an unpublished, organisation-only Event on a private training instance. Before any local enrichment, compare a single JSON export with `python3 experiments/compare_event.py examples/rokh-solis.json /path/to/rokh-solis-export.json`.
+To repeat the server check, use the same object and taxonomy revisions as the Mueller examples. Import the file as an unpublished, organisation-only Event on a private training instance. Before any local enrichment, compare a single JSON export with `python3 experiments/compare_event.py examples/rokh-solis.json /path/to/rokh-solis-export.json`.
 
 ## Build the paper
 
-Use pdfLaTeX with a full TeX Live installation and latexmk. The manuscript uses three local PNG screenshots in Figure 3. All other figures, tables and references are in the LaTeX source. No shell escape or external bibliography processor is needed.
+Use pdfLaTeX with a full TeX Live installation and latexmk. The manuscript uses three local PNG screenshots in Figure 3 and a live Review tab capture in Figure 5. All other figures, tables and references are in the LaTeX source. No shell escape or external bibliography processor is needed.
 
 ~~~sh
 make pdf
 make arxiv
 ~~~
 
-The outputs are `build/main.pdf` and `build/fimi-misp-arxiv.tar.gz`. The archive includes `main.tex` and the three required PNG files under `screenshots/`. After extraction in a clean directory, two passes of `pdflatex main.tex` rebuild the paper.
+The outputs are `build/main.pdf` and `build/fimi-misp-arxiv.tar.gz`. The archive includes `main.tex` and the four required PNG files under `screenshots/`. After extraction in a clean directory, two passes of `pdflatex main.tex` rebuild the paper.
 
 ## Reproduce Table 4
 
