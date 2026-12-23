@@ -19,6 +19,8 @@ The [MISP 3.0.2 release notes](https://github.com/MISP/MISP/releases/tag/v3.0.2)
 | [`v3.0.2` at `c324d48`](https://github.com/MISP/MISP/tree/c324d48a5625631bc7854810b2375446f08a1813) | [3.0.1](https://github.com/MISP/MISP/blob/c324d48a5625631bc7854810b2375446f08a1813/VERSION.json) | Absent | Two reverse links on Attributes. No outgoing Relationships on the correction. |
 | [`develop` at `728a392`](https://github.com/MISP/MISP/tree/728a39298af766321467636aa48a60ff29471158) | [3.0.2](https://github.com/MISP/MISP/blob/728a39298af766321467636aa48a60ff29471158/VERSION.json) | Available after migration and opt-in | Both Notes, the Opinion on N1 and all three outgoing Relationships from N2. |
 
+After the live test, [`3d47489`](https://github.com/MISP/MISP/commit/3d474892e77037c234e23d0b4bd9afac4cbd884a) on the `3.0` branch corrected the version to 3.0.2. A comparison with `c324d48` shows that only `VERSION.json` changed. The Review tab and the updated exporter require additional code. The table records the two builds actually run.
+
 Both checkouts pin the same four libraries under `app/files`. Administrators can update them independently. A bundled definition still needs to be loaded into the instance before analysts can select it.
 
 | Library | Pinned revision | Coverage of these exercises |
