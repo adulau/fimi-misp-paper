@@ -6,7 +6,7 @@ We repeated the exercises on 23 December 2026 using [MISP `develop` at 9a035b0](
 
 The [original work](https://github.com/MISP/MISP/commit/b0a64e82c920bbb5b87d299998dd11dbbbd5c71f) from [MISP #11436](https://github.com/MISP/MISP/pull/11436) reached `develop` through a [follow-up branch](https://github.com/MISP/MISP/commit/f8f7c25b4d6bdbef784cc06273c7c17f4b4a94e3). The [follow-up change](https://github.com/MISP/MISP/commit/14ef123a765868e40baaa2a2041e920eae7b6808) introduced explicit review marks per organisation and SQL pagination.
 
-The Chromium screenshots show local training accounts and an example organisation.
+The Chromium screenshots show local training accounts and an example organisation. For these exercises we mounted an empty file read-only over `app/View/Elements/Events/View/evidence_footer.ctp` in the test container. This removed the decorative footer while preserving the server clock and the review logic.
 
 Apply the database migrations and enable `MISP.event_evidence_review` in Server Settings on a private training instance. Marking requires permission to add records and access to the target. An administrator using **View as** sees the selected user's organisation in read-only mode. The [implementation notes](https://github.com/MISP/MISP/blob/9a035b047629b90918fffee7c63a20b1a791abb8/docs/dev/event-evidence-review.md) describe the storage and permission checks.
 
@@ -22,9 +22,9 @@ Follow **Earlier versions** back to N1. The mark identifies the last reviewer an
 
 ![The original Note is reviewed and still carries the dissenting Opinion](review-dissent.png)
 
-A second analyst with the Read Only role in the same organisation saw four pending rows and one reviewed row. The analyst could follow the correction back to N1 but had no button to change the mark.
+A second analyst with the Read Only role in the same organisation saw the same four pending rows and one reviewed row. **Earlier versions** opened N1 and its dissenting Opinion. The analyst could read the discussion but had no button to change the mark.
 
-In the [read-only view at 1366 × 768](review-reader.png), the [seasonal illustration](https://github.com/MISP/MISP/blob/9a035b047629b90918fffee7c63a20b1a791abb8/app/View/Events/view_evidence.ctp) obscured parts of **Earlier versions** and the Relationship text. It appears on 23–26 December according to the server's date. It ignores pointer input. The illustration was hidden at 390 pixels wide and in print. Reduced motion stopped the fly animation but left the illustration visible.
+![The read-only analyst sees the shared counts and can follow the correction back to the original Note](review-reader.png)
 
 In an Event JSON search with Analyst Data enabled, the three outgoing links from N2 remained present after marking N1. The two Notes, Opinion and three Relationships matched the fixture by UUID, typed subject and content or link direction. The local mark was absent. A partner can receive the correction and decide independently which records to examine.
 
