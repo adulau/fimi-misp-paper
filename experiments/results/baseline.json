@@ -9,6 +9,11 @@
     "opinion_subjects": [
       "Note"
     ],
+    "relationship_sources": [
+      "Event",
+      "Event",
+      "Event"
+    ],
     "rows": 3
   },
   "PyMISP then STIX": {
@@ -27,6 +32,7 @@
     "opinion_subjects": [
       "Event"
     ],
+    "relationship_sources": [],
     "rows": 0,
     "stix_relationships": 0
   },
@@ -46,6 +52,7 @@
     "opinion_subjects": [
       "Event"
     ],
+    "relationship_sources": [],
     "rows": 0,
     "stix_relationships": 0
   }

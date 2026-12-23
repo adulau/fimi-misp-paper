@@ -6,7 +6,17 @@
 
 This preprint follows the fictional Lydora water notice from a duty desk's first assessment through correction and handover. The paper maps EEAS questions to MISP records and tests whether another reader can identify the evidence for the correction and the subject of a reviewer's dissent.
 
-The [manuscript](main.tex) distinguishes library definitions, deployed features and open changes as of 22 December 2026. The Lydora exchange experiment uses synthetic data and runs without a MISP server. The Mueller and [Rokh Solis](#explore-rokh-solis) exercises use public report passages and can be imported into a private training instance.
+The [manuscript](main.tex) covers published libraries and merged changes through 23 December 2026. It distinguishes development revisions from packaged releases. The Mueller and [Rokh Solis](#explore-rokh-solis) exercises use public report passages and can be imported into a private training instance.
+
+## Follow the Lydora correction
+
+In the [synthetic Event](https://github.com/MISP/misp-book/blob/1764dfc99cd5f7fb1c9e65badf1b210061a645d7/disinformation/examples/lydora-analyst-data.json), the analyst records a correction using standard MISP Analyst Data. Check the recipient’s copy against Figure 1.
+
+1. Find the initial Note (N1). The Opinion of 15 belongs to N1.
+2. Find the correction (N2). It has a `supersedes` Relationship to N1 and two `supported-by` Relationships to the archived extract (C1) and the joint desk’s confirmation (R3).
+3. Compare each link’s UUID, direction, verb and typed endpoints. A count of three alone can hide a change of source.
+
+For Event JSON, [MISP #11440](https://github.com/MISP/MISP/pull/11440) merged into [`develop` at e22d39b](https://github.com/MISP/MISP/commit/e22d39b7b2b873308b9937c0ed74727841eb5421). Check that the sending instance includes the change and request Analyst Data with `includeAnalystData` when using `/events/restSearch`. Only links whose endpoints are both present in the filtered Event qualify. The reported two-instance test recovered all six records after reimport. The [Table 4 experiment](#reproduce-table-4) tests PyMISP and STIX separately without a MISP server.
 
 ## Explore the Mueller report examples
 
@@ -51,7 +61,7 @@ All 40 Attributes had IDS use and correlation disabled. Searches through `POST /
 Two implementation details matter for reproduction.
 
 - The source files use `object_uuid` for the originating Object. The server returned `source_uuid`. The checker requires either spelling to identify the enclosing Object and rejects inconsistent sources.
-- The catalogue update on this build skipped the Attribute-only namespaces, although tags imported with the Events were visible and searchable. See [MISP #11441](https://github.com/MISP/MISP/pull/11441). The test covers local retrieval of imported records. It makes no claim about tag discovery on other builds or synchronisation across organisations.
+- The catalogue update on this build skipped the Attribute-only namespaces, although tags imported with the Events were visible and searchable. The test covers local retrieval of imported records. It makes no claim about tag discovery on other builds or synchronisation across organisations.
 
 ### Check a local import
 
@@ -76,7 +86,7 @@ The checker accepts a single Event from the JSON view or an Events REST search. 
 4. For J4, search for `fimi-evidence:claim-type="effect"`. The same overlap supplies `context`. [Page 28](https://www.sgdsn.gouv.fr/files/files/viginum/SGDSN_VIGINUM_Technical-Report_Rokh-Solis.pdf#page=30) reports very limited visibility. Neither passage tells us how anyone voted.
 5. Follow J4’s `cites` link to F4. The `established` conclusion applies only to VIGINUM’s assessment of foreign digital interference. [Page 1](https://www.sgdsn.gouv.fr/files/files/viginum/SGDSN_VIGINUM_Technical-Report_Rokh-Solis.pdf#page=3) discusses leads and the outstanding questions about the operators.
 
-The [proposed Rokh Solis cluster](https://github.com/MISP/misp-galaxy/pull/1377) in `fimi-ims` has UUID `84f84a89-c7a5-4905-8cee-f0b428d67441`. Where available, attach it to the Event to index the set. The mappings cover [organisation impersonation on pp. 7–8](https://www.sgdsn.gouv.fr/files/files/viginum/SGDSN_VIGINUM_Technical-Report_Rokh-Solis.pdf#page=9) and inauthentic commenting on p. 9. The example works without the cluster and omits account identifiers, campaign domains and personal allegations.
+The [Rokh Solis cluster](https://github.com/MISP/misp-galaxy/blob/5099c82efe146746b50b7c037baa6b0023b88e18/clusters/fimi-ims.json) in `fimi-ims` has UUID `84f84a89-c7a5-4905-8cee-f0b428d67441`. Where available, attach it to the Event to index the set. The mappings cover [organisation impersonation on pp. 7–8](https://www.sgdsn.gouv.fr/files/files/viginum/SGDSN_VIGINUM_Technical-Report_Rokh-Solis.pdf#page=9) and inauthentic commenting on p. 9. The example works without the cluster and omits account identifiers, campaign domains and personal allegations.
 
 ### Check the example offline
 
@@ -114,7 +124,7 @@ The outputs are `build/main.pdf` and `build/fimi-misp-arxiv.tar.gz`. The archive
 
 ## Reproduce Table 4
 
-Use Python 3.12, Git, curl and a POSIX shell. Run from the repository root in an isolated environment. The script downloads the synthetic fixture and checks out two pinned source revisions from GitHub. It imports the indicated client and converter code in separate Python processes, leaves the working files in a temporary directory and compares each JSON report with [the recorded results](experiments/results).
+Use Python 3.12, Git, curl and a POSIX shell. Run from the repository root in an isolated environment. The script downloads the synthetic fixture and checks out the merged [PyMISP source fix](https://github.com/MISP/PyMISP/pull/1533) from GitHub. It runs each client with the same released converter in separate Python processes, leaves the working files in a temporary directory and compares each JSON report with [the recorded results](experiments/results).
 
 ~~~sh
 python3.12 -m venv .venv
@@ -126,14 +136,17 @@ make check
 | Output | PyMISP | misp-stix |
 | --- | --- | --- |
 | baseline | 3.0.0 | 2026.12.10 |
-| client | [5ec0d3b](https://github.com/MISP/PyMISP/commit/5ec0d3bf6e63ac433b159b38f0a2fddf55a85727) | 2026.12.10 |
-| converter | 3.0.0 | [5938591](https://github.com/MISP/misp-stix/commit/5938591d4fc53a0da3bab019ba36b370d92888fa) |
-| both | 5ec0d3b | 5938591 |
+| client | [19175a0](https://github.com/MISP/PyMISP/commit/19175a081a4672c256d5b44afac301d4377d5ba6) | 2026.12.10 |
 
-The source checkouts take precedence over the installed packages via `PYTHONPATH`. Version strings alone cannot identify these revisions. For offline use, run `python experiments/check.py PATH_TO_FIXTURE` in the desired environment with [this exact MISP Book fixture](https://github.com/MISP/misp-book/blob/1764dfc99cd5f7fb1c9e65badf1b210061a645d7/disinformation/examples/lydora-analyst-data.json). The script checks its SHA-256 digest.
+The client run selects the merged PyMISP revision via `PYTHONPATH`. For offline use, run `python experiments/check.py PATH_TO_FIXTURE` in the desired environment with [this exact MISP Book fixture](https://github.com/MISP/misp-book/blob/1764dfc99cd5f7fb1c9e65badf1b210061a645d7/disinformation/examples/lydora-analyst-data.json). The script checks its SHA-256 digest.
 
-The reports compare link UUIDs, both typed endpoints and verbs. They also check the Event UUID, the Notes and their subjects, the two source Attributes and the Opinion with its score, comment and target. The text Attribute warning is expected. Matching the saved baseline reproduces a known loss of information. To assess a new build, inspect the individual checks and compare them with the intended graph in Figure 1. Server integration results in section 10 come from the cited MISP reports and are outside this script.
+The reports compare link UUIDs, both typed endpoints and verbs. They also check the Event UUID, the Notes and their subjects, the two source Attributes and the Opinion with its score, comment and target. The text Attribute warning is expected.
+
+- PyMISP 3.0.0 returned three links originating on the Event. With the merged client, all three originated on N2. Both clients preserved the Opinion on N1 when used alone.
+- Both STIX paths returned zero links and moved the Opinion to the Event. A successful `make check` means the measurements match the saved results, including these losses.
+
+The [historical outputs](experiments/results/historical) and [original reproduction instructions](https://github.com/adulau/fimi-misp-paper/blob/fc200b67f8ca856d6229a03affda9c52de4df409/README.md#reproduce-table-4) preserve the earlier converter experiment. The current paper and `make check` use the released converter only.
 
 ## Before arXiv submission
 
-Confirm the final metadata and disclosures, select CC BY 4.0 in the arXiv submission form, recheck the implementation status snapshot and rebuild the archive. This repository does not submit to arXiv.
+Confirm the final metadata and disclosures, select CC BY 4.0 in the arXiv submission form, recheck the cited software revisions and rebuild the archive. This repository does not submit to arXiv.
