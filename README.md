@@ -8,22 +8,27 @@ MISP is an open-source platform for collecting, analysing and sharing threat int
 
 The [paper](main.tex) shows how the tested MISP build and its data libraries support a complete workflow for foreign information manipulation and interference (FIMI) and disinformation analysis. In the fictional Lydora case, two outlets reproduce one archived notice. The desk can document that shared origin, retain a reviewer's dissent, track unfinished work locally and hand the corrected assessment to an authorised recipient.
 
-**New to MISP?** Start with section 2 for a record from the case in JSON. Table 5 in section 10 connects seven questions from collection through handover to the relevant MISP features. The Mueller and [Rokh Solis](#explore-rokh-solis) exercises use public reports. Section 9 explains why the tested STIX conversion loses links that the native MISP exchange preserves.
+**New to MISP?** Start with section 2 for a record from the case in JSON. Table 5 in section 10 connects seven questions from collection through handover to the relevant MISP features. The Mueller and [Rokh Solis](#explore-rokh-solis) exercises use public reports. Section 9 explains why the tested STIX conversion loses links that the development build preserves in native Event JSON.
 
 ## Check the installation before reproducing the examples
 
-On 23 December 2026, [the `v3.0.2` tag](https://github.com/MISP/MISP/tree/4fc693ef8be11e55b1b1023aafeb7c6efcfe5717) pointed to `4fc693e`, whose [version file](https://github.com/MISP/MISP/blob/4fc693ef8be11e55b1b1023aafeb7c6efcfe5717/VERSION.json) reports 3.0.1. The tested [`develop` checkout](https://github.com/MISP/MISP/tree/9a035b047629b90918fffee7c63a20b1a791abb8) reports 3.0.2. Of these two commits, only `9a035b0` contains the Review tab and the Event JSON change in section 10.
+The [MISP 3.0.2 release notes](https://github.com/MISP/MISP/releases/tag/v3.0.2) announce the Review tab and more complete Event JSON exports. We tested the Git tag on 23 December 2026 and compared it with the development branch using the same records. Check the commit as well as the version displayed by the server.
 
-The table describes the library commits recorded in each checkout under `app/files`. Administrators can update these libraries separately. Compare the installed definitions with the linked examples before creating new records.
-
-| Library | Tag at `4fc693e` | Development at `9a035b0` | Definitions used in the paper |
+| Source tested | Version displayed | Review tab | Lydora Event JSON search with Analyst Data |
 | --- | --- | --- | --- |
-| Objects | `a9487ab` lacks the four new templates | `bb9400e` includes `evidence-use` and `collection-scope` | [`evidence-use`, `collection-scope`, `investigative-statement` and `investigative-finding`](https://github.com/MISP/misp-objects/tree/bd6d629db3c6a86ebadee91e6d00a228e7400579/objects) |
-| Taxonomies | `c80331c` lacks the three namespaces | `7bdc8c4` includes only `fimi-evidence` of the three | [`fimi-evidence`, `fimi-exposure` and `investigative-assessment`](https://github.com/MISP/misp-taxonomies/tree/a7bf948a5cf631e1740505f63210412de80d4d64) |
-| Galaxy | `ecbf77a` lacks the set catalogue | `af2abf1` also lacks it | [`fimi-ims` including Rokh Solis](https://github.com/MISP/misp-galaxy/blob/5099c82efe146746b50b7c037baa6b0023b88e18/clusters/fimi-ims.json) |
-| Event templates | `9ed997a` lacks the intake form | Same revision | [FIMI incident review](https://github.com/MISP/misp-event-templates/blob/6840e147b2f912d1179e68740a06a7553772d5cb/templates/fimi-incident-review/definition.json) |
+| [`v3.0.2` at `c324d48`](https://github.com/MISP/MISP/tree/c324d48a5625631bc7854810b2375446f08a1813) | [3.0.1](https://github.com/MISP/MISP/blob/c324d48a5625631bc7854810b2375446f08a1813/VERSION.json) | Absent | Two reverse links on Attributes. No outgoing Relationships on the correction. |
+| [`develop` at `728a392`](https://github.com/MISP/MISP/tree/728a39298af766321467636aa48a60ff29471158) | [3.0.2](https://github.com/MISP/MISP/blob/728a39298af766321467636aa48a60ff29471158/VERSION.json) | Available after migration and opt-in | Both Notes, the Opinion on N1 and all three outgoing Relationships from N2. |
 
-The Galaxy entries, intake form and exposure taxonomy are optional for the three public-report Events. On both server revisions, the [catalogue updater](https://github.com/MISP/MISP/blob/9a035b047629b90918fffee7c63a20b1a791abb8/app/Model/Taxonomy.php#L63-L73) skips taxonomies restricted to Attributes. The live exercises checked exact searches for imported tags. They did not test selection from a taxonomy menu.
+Both checkouts pin the same four libraries under `app/files`. Administrators can update them independently. A bundled definition still needs to be loaded into the instance before analysts can select it.
+
+| Library | Pinned revision | Coverage of these exercises |
+| --- | --- | --- |
+| Objects | [0dd6849](https://github.com/MISP/misp-objects/tree/0dd684906e9c2a06abd6339f0d068e60fb3c65d1/objects) | Includes `evidence-use`, `collection-scope`, `investigative-statement` and `investigative-finding`. |
+| Taxonomies | [034ff41](https://github.com/MISP/misp-taxonomies/tree/034ff4145e209a073e24035edbd8f8ad78322518) | Includes `fimi-evidence`, `fimi-exposure` and `investigative-assessment`. |
+| Galaxy | [5b0c8b8](https://github.com/MISP/misp-galaxy/tree/5b0c8b8b546c12076e38c988ef0dddb84fd5031f/clusters) | Includes the `fimi-ims` catalogue with Rokh Solis. |
+| Event templates | [9ed997a](https://github.com/MISP/misp-event-templates/tree/9ed997a05d2db71c93c2c37f832e2859eb1c5f8d/templates) | Load the [FIMI incident review form](https://github.com/MISP/misp-event-templates/blob/6840e147b2f912d1179e68740a06a7553772d5cb/templates/fimi-incident-review/definition.json) separately or use its prompts in an Event Report. |
+
+The Galaxy entries, intake form and exposure taxonomy are optional for the public-report Events. On both revisions the [catalogue updater](https://github.com/MISP/MISP/blob/c324d48a5625631bc7854810b2375446f08a1813/app/Model/Taxonomy.php#L63-L73) skips taxonomies restricted to Attributes. We tested exact searches for imported tags. Availability in a menu is a separate check.
 
 ## Follow the Lydora correction
 
@@ -37,7 +42,7 @@ For Event JSON, [MISP #11440](https://github.com/MISP/MISP/pull/11440) merged in
 
 ### Review work within your organisation
 
-The [Review tab](screenshots/review.md) is in MISP [`develop` at 9a035b0](https://github.com/MISP/MISP/commit/9a035b047629b90918fffee7c63a20b1a791abb8) (version file 3.0.2). Use this commit to reproduce the checks. The version number alone does not identify the tested code. After applying the database migrations, enable `MISP.event_evidence_review` in Server Settings. It defaults to off.
+The [Review tab](screenshots/review.md) is in MISP [`develop` at 728a392](https://github.com/MISP/MISP/commit/728a39298af766321467636aa48a60ff29471158) (version file 3.0.2). Use this commit to reproduce the checks. The version number alone does not identify the tested code. After applying the database migrations, enable `MISP.event_evidence_review` in Server Settings. It defaults to off.
 
 In Lydora, select **All** in the **Note** row. Open N1 and read the Opinion, then choose **Mark as reviewed**. The tab advances to N2. Follow **Earlier versions** to see why the first assessment was disputed. The mark records that your organisation examined N1 on this instance. It conveys no agreement and stays out of exports and synchronisation.
 
@@ -51,7 +56,7 @@ The [screenshot walkthrough](screenshots/review.md) also covers Object fields, c
 
 [Download the MISP Event](examples/mueller-ira.json) for section 7. It illustrates how to record the conclusions of an investigation and an analyst’s interpretation separately. The source is the [US Special Counsel’s report, Volume I](https://www.justice.gov/archives/sco/file/1373816/dl?inline=). The Event contains paraphrases from the public record. The original message was not independently obtained.
 
-Use an isolated training instance with the [object templates](https://github.com/MISP/misp-objects/tree/bd6d629db3c6a86ebadee91e6d00a228e7400579/objects) and [taxonomies](https://github.com/MISP/misp-taxonomies/tree/a7bf948a5cf631e1740505f63210412de80d4d64) used in the paper. Import the JSON as an unpublished, organisation-only Event. All 22 Attributes have IDS use and correlation disabled.
+Use an isolated training instance with the [object templates](https://github.com/MISP/misp-objects/tree/0dd684906e9c2a06abd6339f0d068e60fb3c65d1/objects) and [taxonomies](https://github.com/MISP/misp-taxonomies/tree/034ff4145e209a073e24035edbd8f8ad78322518) used in the paper. Import the JSON as an unpublished, organisation-only Event. All 22 Attributes have IDS use and correlation disabled.
 
 | Record | Object | Where to check the interpretation |
 | --- | --- | --- |
@@ -70,15 +75,13 @@ Follow J1’s three `cites` Object References. All three lead to material in the
 2. Open the intelligence judgment (J2). It asks whether a summary can fairly describe the report as exoneration. Follow its `cites` reference to F3.
 3. Inspect the two `evidence-use` Objects. Each `describes` J2 and `references` a passage recorded as a text Attribute. The introduction supplies context and the conclusion directly supports the reading. Both uses mark `shared-origin`. Counting two links as independent corroboration would double-count the report.
 
-### Live results on 22 and 23 December 2026
+### Live results on 23 December 2026
 
 [Open the screenshot walkthrough](screenshots/README.md) to see all four Objects in each exercise.
 
 ![The MISP Objects tab showing the three outgoing citations from the reviewing analyst’s judgment](screenshots/citations.png)
 
-A site administrator imported the two files through `POST /events/add` on an isolated [MISP 3.0.1 development snapshot](https://github.com/MISP/MISP/tree/180fb7beb8811fe1b79a8db3b749197e2832c5c9) with PHP 8.4.29, MariaDB 11.4.14 and Redis 7.4.12. We loaded the object and taxonomy library revisions linked above. A separate Read Only account in the same organisation retrieved each Event through `GET /events/view/{uuid}` and `POST /events/restSearch` with JSON output and an Event ID filter. The checked fields matched both responses.
-
-On 23 December we repeated both imports, read-only retrievals and exact tag searches on [`develop` at 9a035b0](https://github.com/MISP/MISP/commit/9a035b047629b90918fffee7c63a20b1a791abb8). The repeat run used the bundled libraries. Despite the absence of the two investigative templates and the `investigative-assessment` namespace, existing records imported and the exact searches worked. Creating a new Object through its template is a separate operation. Both builds gave the results below. The [Objects screenshots](screenshots/README.md) show the original run. The [Review screenshots](screenshots/review.md) show the repeat run.
+We loaded the bundled Object templates and imported both unpublished Events with `POST /events/add` on [`v3.0.2` at `c324d48`](https://github.com/MISP/MISP/tree/c324d48a5625631bc7854810b2375446f08a1813). A Read Only account in the same organisation retrieved each Event through `GET /events/view/{uuid}` and `POST /events/restSearch` with JSON output and an Event ID filter. We repeated the retrievals and exact Attribute searches on [`develop` at `728a392`](https://github.com/MISP/MISP/tree/728a39298af766321467636aa48a60ff29471158). Both builds gave the results below. The [Objects screenshots](screenshots/README.md) and [Review screenshots](screenshots/review.md) both show MISP 3.0.2 at `728a392`.
 
 | Event | Objects | Attributes including Object fields | Directed Object References | Tags on Attributes |
 | --- | ---: | ---: | ---: | ---: |
@@ -112,7 +115,7 @@ The checker accepts a single Event from the JSON view or an Events REST search. 
 4. For J4, search for `fimi-evidence:claim-type="effect"`. The same overlap supplies `context`. [Page 28](https://www.sgdsn.gouv.fr/files/files/viginum/SGDSN_VIGINUM_Technical-Report_Rokh-Solis.pdf#page=30) reports very limited visibility. Neither passage tells us how anyone voted.
 5. Follow J4’s `cites` link to F4. The `established` conclusion applies only to VIGINUM’s assessment of foreign digital interference. [Page 1](https://www.sgdsn.gouv.fr/files/files/viginum/SGDSN_VIGINUM_Technical-Report_Rokh-Solis.pdf#page=3) discusses leads and the outstanding questions about the operators.
 
-The [Rokh Solis cluster](https://github.com/MISP/misp-galaxy/blob/5099c82efe146746b50b7c037baa6b0023b88e18/clusters/fimi-ims.json) in `fimi-ims` has UUID `84f84a89-c7a5-4905-8cee-f0b428d67441`. Where available, attach it to the Event to index the set. The mappings cover [organisation impersonation on pp. 7–8](https://www.sgdsn.gouv.fr/files/files/viginum/SGDSN_VIGINUM_Technical-Report_Rokh-Solis.pdf#page=9) and inauthentic commenting on p. 9. The example works without the cluster and omits account identifiers, campaign domains and personal allegations.
+The [Rokh Solis cluster](https://github.com/MISP/misp-galaxy/blob/5b0c8b8b546c12076e38c988ef0dddb84fd5031f/clusters/fimi-ims.json) in `fimi-ims` has UUID `84f84a89-c7a5-4905-8cee-f0b428d67441`. Where available, attach it to the Event to index the set. The mappings cover [organisation impersonation on pp. 7–8](https://www.sgdsn.gouv.fr/files/files/viginum/SGDSN_VIGINUM_Technical-Report_Rokh-Solis.pdf#page=9) and inauthentic commenting on p. 9. The example works without the cluster and omits account identifiers, campaign domains and personal allegations.
 
 ### Check the example offline
 
@@ -133,9 +136,9 @@ compare(source, json.loads(loaded.to_json()))
 PY
 ~~~
 
-The PyMISP round trip and both live retrievals on `develop` at `9a035b0` matched eight Objects, 40 Attributes, ten directed references and the five tags on F4, J3 and J4. All Attributes have IDS use and correlation disabled. The same read-only account used for the Mueller examples found only F4 for `established` and no matches for `not-established`, `no-determination` or `refuted`.
+The PyMISP round trip and read-only retrievals on both `c324d48` and `728a392` matched eight Objects, 40 Attributes, ten directed references and the five tags on F4, J3 and J4. All Attributes have IDS use and correlation disabled. The same read-only account used for the Mueller examples found only F4 for `established` and no matches for `not-established`, `no-determination` or `refuted`.
 
-To repeat the server check, use the same development checkout as the second Mueller run. Import the file as an unpublished, organisation-only Event on a private training instance. Before any local enrichment, compare a single JSON export with `python3 experiments/compare_event.py examples/rokh-solis.json /path/to/rokh-solis-export.json`.
+To repeat the server check, use either checkout from the Mueller test. Import the file as an unpublished, organisation-only Event on a private training instance. Before any local enrichment, compare a single JSON export with `python3 experiments/compare_event.py examples/rokh-solis.json /path/to/rokh-solis-export.json`.
 
 ## Build the paper
 
