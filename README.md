@@ -8,6 +8,21 @@ This preprint follows the fictional Lydora water notice from a duty desk's first
 
 The [manuscript](main.tex) covers published libraries and merged changes through 23 December 2026. It distinguishes development revisions from packaged releases. The Mueller and [Rokh Solis](#explore-rokh-solis) exercises use public report passages and can be imported into a private training instance.
 
+## Check the installation before reproducing the examples
+
+On 23 December 2026, [the `v3.0.2` tag](https://github.com/MISP/MISP/tree/4fc693ef8be11e55b1b1023aafeb7c6efcfe5717) pointed to `4fc693e`, whose [version file](https://github.com/MISP/MISP/blob/4fc693ef8be11e55b1b1023aafeb7c6efcfe5717/VERSION.json) reports 3.0.1. The tested [`develop` checkout](https://github.com/MISP/MISP/tree/9a035b047629b90918fffee7c63a20b1a791abb8) reports 3.0.2. Of these two commits, only `9a035b0` contains the Review tab and the Event JSON change in section 10.
+
+The table describes the library commits recorded in each checkout under `app/files`. Administrators can update these libraries separately. Compare the installed definitions with the linked examples before creating new records.
+
+| Library | Tag at `4fc693e` | Development at `9a035b0` | Definitions used in the paper |
+| --- | --- | --- | --- |
+| Objects | `a9487ab` lacks the four new templates | `bb9400e` includes `evidence-use` and `collection-scope` | [`evidence-use`, `collection-scope`, `investigative-statement` and `investigative-finding`](https://github.com/MISP/misp-objects/tree/bd6d629db3c6a86ebadee91e6d00a228e7400579/objects) |
+| Taxonomies | `c80331c` lacks the three namespaces | `7bdc8c4` includes only `fimi-evidence` of the three | [`fimi-evidence`, `fimi-exposure` and `investigative-assessment`](https://github.com/MISP/misp-taxonomies/tree/a7bf948a5cf631e1740505f63210412de80d4d64) |
+| Galaxy | `ecbf77a` lacks the set catalogue | `af2abf1` also lacks it | [`fimi-ims` including Rokh Solis](https://github.com/MISP/misp-galaxy/blob/5099c82efe146746b50b7c037baa6b0023b88e18/clusters/fimi-ims.json) |
+| Event templates | `9ed997a` lacks the intake form | Same revision | [FIMI incident review](https://github.com/MISP/misp-event-templates/blob/6840e147b2f912d1179e68740a06a7553772d5cb/templates/fimi-incident-review/definition.json) |
+
+The Galaxy entries, intake form and exposure taxonomy are optional for the three public-report Events. On both server revisions, the [catalogue updater](https://github.com/MISP/MISP/blob/9a035b047629b90918fffee7c63a20b1a791abb8/app/Model/Taxonomy.php#L63-L73) skips taxonomies restricted to Attributes. The live exercises checked exact searches for imported tags. They did not test selection from a taxonomy menu.
+
 ## Follow the Lydora correction
 
 In the [synthetic Event](https://github.com/MISP/misp-book/blob/1764dfc99cd5f7fb1c9e65badf1b210061a645d7/disinformation/examples/lydora-analyst-data.json), the analyst records a correction using standard MISP Analyst Data. Check the recipient’s copy against Figure 1.
@@ -16,7 +31,7 @@ In the [synthetic Event](https://github.com/MISP/misp-book/blob/1764dfc99cd5f7fb
 2. Find the correction (N2). It has a `supersedes` Relationship to N1 and two `supported-by` Relationships to the archived extract (C1) and the joint desk’s confirmation (R3).
 3. Compare each link’s UUID, direction, verb and typed endpoints. A count of three alone can hide a change of source.
 
-For Event JSON, [MISP #11440](https://github.com/MISP/MISP/pull/11440) merged into [`develop` at e22d39b](https://github.com/MISP/MISP/commit/e22d39b7b2b873308b9937c0ed74727841eb5421). Check that the sending instance includes the change and request Analyst Data with `includeAnalystData` when using `/events/restSearch`. Only links whose endpoints are both present in the filtered Event qualify. The reported two-instance test recovered all six records after reimport. The [Table 4 experiment](#reproduce-table-4) tests PyMISP and STIX separately without a MISP server.
+For Event JSON, [MISP #11440](https://github.com/MISP/MISP/pull/11440) merged into [`develop` at e22d39b](https://github.com/MISP/MISP/commit/e22d39b7b2b873308b9937c0ed74727841eb5421). Check that the sending instance includes the change and request Analyst Data with `includeAnalystData` when using `/events/restSearch`. The [merged implementation](https://github.com/MISP/MISP/commit/631a4a71fb644cdc16f1a8f62edc79bdce16000c) follows Analyst Data replies by source type and UUID. A returned Relationship can refer to a target outside the export. Resolve both endpoints in the recipient’s copy and flag any missing evidence. The reported two-instance test recovered all six records after reimport. The [Table 4 experiment](#reproduce-table-4) tests PyMISP and STIX separately without a MISP server.
 
 ### Review work within your organisation
 
@@ -61,7 +76,7 @@ Follow J1’s three `cites` Object References. All three lead to material in the
 
 A site administrator imported the two files through `POST /events/add` on an isolated [MISP 3.0.1 development snapshot](https://github.com/MISP/MISP/tree/180fb7beb8811fe1b79a8db3b749197e2832c5c9) with PHP 8.4.29, MariaDB 11.4.14 and Redis 7.4.12. We loaded the object and taxonomy library revisions linked above. A separate Read Only account in the same organisation retrieved each Event through `GET /events/view/{uuid}` and `POST /events/restSearch` with JSON output and an Event ID filter. The checked fields matched both responses.
 
-On 23 December we repeated both imports, read-only retrievals and exact tag searches on [`develop` at 9a035b0](https://github.com/MISP/MISP/commit/9a035b047629b90918fffee7c63a20b1a791abb8). Both builds gave the results below. The [Objects screenshots](screenshots/README.md) show the original run. The [Review screenshots](screenshots/review.md) show the repeat run.
+On 23 December we repeated both imports, read-only retrievals and exact tag searches on [`develop` at 9a035b0](https://github.com/MISP/MISP/commit/9a035b047629b90918fffee7c63a20b1a791abb8). The repeat run used the bundled libraries. Despite the absence of the two investigative templates and the `investigative-assessment` namespace, existing records imported and the exact searches worked. Creating a new Object through its template is a separate operation. Both builds gave the results below. The [Objects screenshots](screenshots/README.md) show the original run. The [Review screenshots](screenshots/review.md) show the repeat run.
 
 | Event | Objects | Attributes including Object fields | Directed Object References | Tags on Attributes |
 | --- | ---: | ---: | ---: | ---: |
@@ -70,10 +85,7 @@ On 23 December we repeated both imports, read-only retrievals and exact tag sear
 
 All 40 Attributes had IDS use and correlation disabled. Searches through `POST /attributes/restSearch`, scoped to each Event with the full conclusion tag, returned only F1 for `established`, F2 for `not-established` and F3 for `no-determination`. Neither Event returned a match for `refuted`. Searching the title or matching a substring of the conclusion would be a different test.
 
-Two implementation details matter for reproduction.
-
-- The source files use `object_uuid` for the originating Object. The server returned `source_uuid`. The checker requires either spelling to identify the enclosing Object and rejects inconsistent sources.
-- The catalogue update on the original 3.0.1 build skipped the Attribute-only namespaces, although tags imported with the Events were visible and searchable. The test covers local retrieval of imported records. It makes no claim about tag discovery on other builds or synchronisation across organisations.
+The source files use `object_uuid` for the originating Object. The server returned `source_uuid`. The checker requires either spelling to identify the enclosing Object and rejects inconsistent sources. The test covers local retrieval within one organisation.
 
 ### Check a local import
 
@@ -121,7 +133,7 @@ PY
 
 The PyMISP round trip and both live retrievals on `develop` at `9a035b0` matched eight Objects, 40 Attributes, ten directed references and the five tags on F4, J3 and J4. All Attributes have IDS use and correlation disabled. The same read-only account used for the Mueller examples found only F4 for `established` and no matches for `not-established`, `no-determination` or `refuted`.
 
-To repeat the server check, use the same object and taxonomy revisions as the Mueller examples. Import the file as an unpublished, organisation-only Event on a private training instance. Before any local enrichment, compare a single JSON export with `python3 experiments/compare_event.py examples/rokh-solis.json /path/to/rokh-solis-export.json`.
+To repeat the server check, use the same development checkout as the second Mueller run. Import the file as an unpublished, organisation-only Event on a private training instance. Before any local enrichment, compare a single JSON export with `python3 experiments/compare_event.py examples/rokh-solis.json /path/to/rokh-solis-export.json`.
 
 ## Build the paper
 
