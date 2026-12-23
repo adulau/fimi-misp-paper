@@ -2,7 +2,7 @@
 
 The Review tab answers a local question. Which records has someone in our organisation examined on this instance? The supporting evidence, dissent and revisions have their own records in Analyst Data.
 
-The [MISP 3.0.2 release notes](https://github.com/MISP/MISP/releases/tag/v3.0.2) describe this workflow. At the time of the test on 23 December 2026, the source tagged [`v3.0.2` at `c324d48`](https://github.com/MISP/MISP/tree/c324d48a5625631bc7854810b2375446f08a1813) lacked the Review tab. We captured the tab on [`develop` at `728a392`](https://github.com/MISP/MISP/tree/728a39298af766321467636aa48a60ff29471158), which reports 3.0.2. Both checkouts used the same training records, PHP 8.4.29, MariaDB 11.4.14 and Redis 7.4.12.
+The [MISP 3.0.2 release notes](https://github.com/MISP/MISP/releases/tag/v3.0.2) describe this workflow. At the time of the test on 23 December 2026, the source tagged [`v3.0.2` at `3d47489`](https://github.com/MISP/MISP/tree/3d474892e77037c234e23d0b4bd9afac4cbd884a) lacked the Review tab. We captured the tab on [`develop` at `728a392`](https://github.com/MISP/MISP/tree/728a39298af766321467636aa48a60ff29471158), which reports 3.0.2. The exercises used the same Lydora and Mueller fixtures, PHP 8.4.29, MariaDB 11.4.14 and Redis 7.4.12.
 
 The [original work](https://github.com/MISP/MISP/commit/b0a64e82c920bbb5b87d299998dd11dbbbd5c71f) from [MISP #11436](https://github.com/MISP/MISP/pull/11436) reached `develop` through a [follow-up branch](https://github.com/MISP/MISP/commit/f8f7c25b4d6bdbef784cc06273c7c17f4b4a94e3). The [follow-up change](https://github.com/MISP/MISP/commit/14ef123a765868e40baaa2a2041e920eae7b6808) introduced explicit review marks per organisation and SQL pagination.
 
