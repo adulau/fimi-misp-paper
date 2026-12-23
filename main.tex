@@ -72,7 +72,7 @@ At 09:35 a duty analyst reads two accounts of a water shutdown notice. At 10:05 
 
 Gouliev and Spillane's mapping review of 30 sources covering 24 instruments identifies a gap between sharing information and consistently assessing evidence across campaigns~\cite{review}. We ask whether another analyst can recover the sources, limitations, dissent and revision of a judgment after exchange.
 
-We use the MISP Book's fictional Lydora exercise~\cite{book} to separate observations from inferences, introduce framework-specific concepts and trace the sources of a correction. We examine published libraries and merged changes through 23 December 2026. We tested the Mueller examples on a live instance and the Rokh Solis Event locally with PyMISP. Only Lydora enters the STIX exchange experiment. We measure transfer fidelity. The accuracy of human decisions remains an empirical question.
+We use the MISP Book's fictional Lydora exercise~\cite{book} to separate observations from inferences, introduce framework-specific concepts and trace the sources of a correction. We examine published libraries and merged changes through 23 December 2026. We tested the Mueller and Rokh Solis examples with PyMISP and on a live MISP instance. Only Lydora enters the STIX exchange experiment. We measure transfer fidelity. The accuracy of human decisions remains an empirical question.
 
 \subsection{Provenance and evidential weight}
 The W3C provenance model provides a vocabulary for entities, activities, agents and derivation~\cite{prov}. Two publications can be distinct entities with the same ancestor. That ancestry matters differently for a claim about circulation and a claim about independent verification. The problem extends beyond FIMI. For CVE-2024-9465, the US cybersecurity agency CISA's catalogue of known exploited vulnerabilities refers to a \href{https://security.paloaltonetworks.com/PAN-SA-2024-0010}{vendor advisory} that attributes its knowledge of active exploitation to CISA. Neither record independently confirms the other. Our unit of analysis is therefore a source's contribution to a specified judgment at a given time.
@@ -266,7 +266,7 @@ A source can apply a test and find that the evidence falls short, or it can expr
 Would a summary describing the report as exoneration be accurate? The final passage rules out that reading. Two \code{evidence-use} Objects describe J2. One references the introduction as context. The other references the conclusion as support. Both carry \code{shared-origin} because the same Office produced both passages in one report.
 
 \lead{Live test.}
-We imported both unpublished, organisation-only Events into an isolated \href{https://github.com/MISP/MISP/tree/180fb7beb8811fe1b79a8db3b749197e2832c5c9}{MISP 3.0.1 instance}. A read-only user in the same organisation retrieved all eight Objects, 40 Attributes and eight Object References through both the Event view and JSON Event search. Exact Attribute tag searches returned one finding for each label shown above and none for \code{refuted}. This test covers local retrieval. It does not measure transfer between organisations.
+We imported both unpublished, organisation-only Events into an isolated \href{https://github.com/MISP/MISP/tree/180fb7beb8811fe1b79a8db3b749197e2832c5c9}{MISP 3.0.1 instance} and repeated the test on \code{develop} at \code{9a035b0}. A read-only user in the same organisation retrieved all eight Objects, 40 Attributes and eight Object References through both the Event view and JSON Event search. Exact Attribute tag searches returned one finding for each label shown above and none for \code{refuted}. These results cover local retrieval only.
 
 \newpage
 \section{Rokh Solis and the French municipal elections}
@@ -303,7 +303,7 @@ People following the same election might independently visit several pages. The 
 \lead{F4. Keep the finding with its author.}
 J4 cites a separate \code{investigative-finding}. Only its \code{finding} Attribute carries \code{established} for VIGINUM's conclusion that the campaign met the criteria for foreign digital interference. The report leaves the precise identities and roles of the operators unresolved~\cite[pp.~1, 28]{viginum}.
 
-The Rokh Solis entry in the \code{fimi-ims} galaxy~\cite{rokh} links the impersonation of an association and inauthentic commenting to DISARM T0099.003 and T0116.001 respectively~\cite[pp.~7--9]{viginum}. These are catalogue mappings of behaviours. The training Event uses Objects and tags and can be read without the cluster. A local PyMISP 3.0.0 round trip preserved all eight Objects, 40 Attributes, ten Object References and five tags.
+The Rokh Solis entry in the \code{fimi-ims} galaxy~\cite{rokh} links the impersonation of an association and inauthentic commenting to DISARM T0099.003 and T0116.001 respectively~\cite[pp.~7--9]{viginum}. These are catalogue mappings of behaviours. The training Event uses Objects and tags and can be read without the cluster. A PyMISP 3.0.0 round trip and read-only retrieval through both the Event view and JSON search on \code{9a035b0} preserved eight Objects, 40 Attributes, ten Object References and five tags. Only F4 matched \code{established}.
 
 \newpage
 \section{Can the recipient reconstruct the correction?}
@@ -366,7 +366,7 @@ Compare the UUIDs in the recipient's copy with those in the fixture~\cite{book}.
 \subsection{How can a desk finish reviewing a claim it disputes?}
 The Lydora desk can finish examining the initial assessment N1 and still disagree with it. An Opinion of 15 records the dissent. \textbf{Mark as reviewed} records that the organisation has examined N1. Another organisation makes its own decision~\cite{queue}.
 
-We tested the \textbf{Review} tab planned for MISP 3.0.2 on an isolated \code{develop} build at \code{3a418b1}. All five rows started \textbf{Pending} despite the existing Opinion and Relationships. We chose \textbf{All} in the Note row, opened N1 and marked it reviewed.
+We tested the \textbf{Review} tab on an isolated MISP \code{develop} instance at \code{9a035b0} (version file 3.0.2). The Event, two Attributes and two Notes all started \textbf{Pending} despite the existing Opinion and Relationships. We chose \textbf{All} in the Note row, opened N1 and marked it reviewed.
 
 \begin{center}
 \includegraphics[width=\linewidth]{screenshots/review-lydora-panel.png}
@@ -374,13 +374,13 @@ We tested the \textbf{Review} tab planned for MISP 3.0.2 on an isolated \code{de
 \tcaption{Figure 5.}{After the analyst marked N1 as reviewed, the tab opened N2. Under \textbf{Supporting material}, C1 documents appearance and R3 explains the shared origin. \textbf{Earlier versions} leads back to N1 and the dissent.}
 
 \lead{What travels.}
-MISP stores the last reviewer and time locally for each record UUID and organisation. The mark conveys no approval. Our Event JSON search with Analyst Data returned both Notes, the Opinion on N1 and all three links from N2. The mark stayed on the instance.
+MISP stores the last reviewer and time locally for each record UUID and organisation. A read-only colleague saw the same counts and could not mark records. A mark conveys no approval. Our Event JSON search with Analyst Data returned both Notes, the Opinion on N1 and all three links from N2. The mark stayed on the instance.
 
 \lead{What needs another look.}
 A later timestamp on an Attribute, Object or Event Report puts it back under \textbf{Pending} as \textbf{Changed}. Editing a Note clears its marks. A synchronised edit dated before the local review can leave a record marked reviewed. Marking the Event covers only its own row. Marking the Mueller finding F1 covered all six fields of that Object.
 
 \lead{Working across many records.}
-The database counts and pages the queue separately from the open record. A synthetic Event with 1,100 standalone Attributes and one direct Note produced 1,102 rows including the Event, with eight on the first page and six on page 138. We marked the last Attribute, edited its comment and saw it return to \textbf{Pending}. The \href{https://github.com/adulau/fimi-misp-paper/blob/e3d6a032e7de5762b91192d44c396d02aa600a84/screenshots/review.md}{illustrated exercise} checks navigation and state changes. It measures neither latency nor maximum event size.
+The database counts and pages the queue separately from the open record. A synthetic Event with 1,100 standalone Attributes and one direct Note produced 1,102 rows including the Event, with eight on the first page and six on page 138. We marked the last Attribute, edited its comment and saw it return to \textbf{Pending}. The \href{https://github.com/adulau/fimi-misp-paper/blob/d9262ec8d6d45b07c98f3f0253b29468df2d2f0e/screenshots/review.md}{illustrated exercise} checks navigation and state changes. It measures neither latency nor maximum event size.
 
 \newpage
 \section{Discussion}
@@ -451,7 +451,7 @@ The important correction in Lydora is small. Two publications still exist, but t
 
 \bibitem{stix} OASIS. \href{https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html}{\emph{STIX Version 2.1}}. OASIS Standard, 10 June 2021.
 
-\bibitem{queue} MISP Project. Event Review, \gh{MISP}{11436}. \href{https://github.com/MISP/MISP/commit/14ef123a765868e40baaa2a2041e920eae7b6808}{Organisation review state and SQL pagination}. \href{https://github.com/MISP/MISP/blob/3a418b1a2b7ef2c4f0ba74a003e179d49da835a2/docs/dev/event-evidence-review.md}{Reviewing an event}, revision \code{3a418b1}, 2026.
+\bibitem{queue} MISP Project. Event Review, \gh{MISP}{11436}. \href{https://github.com/MISP/MISP/commit/14ef123a765868e40baaa2a2041e920eae7b6808}{Organisation review state and SQL pagination}. \href{https://github.com/MISP/MISP/blob/9a035b047629b90918fffee7c63a20b1a791abb8/docs/dev/event-evidence-review.md}{Reviewing an event}, revision \code{9a035b0}, 2026.
 
 \bibitem{core} MISP Project. MISP \gh{MISP}{11440}. Preserve in-event Relationships from Notes and Opinions in Event JSON. Integration results and merge \rev{MISP}{e22d39b7b2b873308b9937c0ed74727841eb5421}{e22d39b} into \code{develop}, 2026.
 
