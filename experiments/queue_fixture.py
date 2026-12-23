@@ -1,7 +1,7 @@
 """Write the unpublished Lydora pagination exercise to stdout as MISP JSON.
 
 Import once in an isolated training instance. Add the Note separately as
-described in screenshots/README.md so that the queue change is observable.
+described in screenshots/review.md so that the queue change is observable.
 """
 import json
 import uuid
