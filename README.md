@@ -1,27 +1,26 @@
 # Analysing foreign information manipulation and interference (FIMI) and disinformation with MISP
 
+*Preprint intended for presentation at FIRST CON 2027.*
+
 **Alexandre Dulaunoy** and **Cédric Bonhomme** · CIRCL, Luxembourg
 
 © 2026 Alexandre Dulaunoy and Cédric Bonhomme. The manuscript, its original figures and the worked examples are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). See [LICENSE](LICENSE) for the legal text. The licence does not alter the rights attached to cited third-party material.
 
 MISP is an open-source platform for collecting, analysing and sharing threat intelligence. An analyst starts with an **Event**, a case file. The MISP standard describes how to exchange it in JSON. A partner can use stable identifiers to follow a correction back to the original assessment and the evidence it cites.
 
-The [paper](main.tex) shows how the tested MISP build and its data libraries support a complete workflow for foreign information manipulation and interference (FIMI) and disinformation analysis. In the fictional Lydora case, two outlets reproduce one archived notice. The desk can document that shared origin, retain a reviewer's dissent, track unfinished work locally and hand the corrected assessment to an authorised recipient.
+The [paper](main.tex) shows how MISP 3.0.2 and its data libraries support a complete workflow for foreign information manipulation and interference (FIMI) and disinformation analysis. In the fictional Lydora case, two outlets reproduce one archived notice. The desk can document that shared origin, retain a reviewer's dissent, track unfinished work locally and hand the corrected assessment to an authorised recipient.
 
-**New to MISP?** Start with section 2 for a record from the case in JSON. Table 5 in section 10 connects seven questions from collection through handover to the relevant MISP features. The Mueller and [Rokh Solis](#explore-rokh-solis) exercises use public reports. Section 9 explains why the tested STIX conversion loses links that the development build preserves in native Event JSON.
+**New to MISP?** Start with section 2 for a record from the case in JSON. Table 5 in section 10 connects seven questions from collection through handover to the relevant MISP features. The Mueller and [Rokh Solis](#explore-rokh-solis) exercises use public reports. Section 9 explains why the tested STIX conversion loses links that MISP 3.0.2 preserves in native Event JSON.
 
 ## Check the installation before reproducing the examples
 
-The [MISP 3.0.2 release notes](https://github.com/MISP/MISP/releases/tag/v3.0.2) announce the Review tab and more complete Event JSON exports. We tested the Git tag on 23 December 2026 and compared it with the development branch using the same records. Check the commit as well as the version displayed by the server.
+[MISP 3.0.2](https://github.com/MISP/MISP/releases/tag/v3.0.2) includes Event Review and exports Analyst Data attached to other Analyst Data. To use Review, apply the database migration that creates the `reviews` table and enable `MISP.event_evidence_review` in Server Settings. It defaults to off. The setting controls the tab. Event JSON export works independently.
 
-| Source tested | Version displayed | Review tab | Lydora Event JSON search with Analyst Data |
-| --- | --- | --- | --- |
-| [`v3.0.2` at `3d47489`](https://github.com/MISP/MISP/tree/3d474892e77037c234e23d0b4bd9afac4cbd884a) | [3.0.2](https://github.com/MISP/MISP/blob/3d474892e77037c234e23d0b4bd9afac4cbd884a/VERSION.json) | Absent | Two reverse links on Attributes. No outgoing Relationships on the correction. |
-| [`develop` at `728a392`](https://github.com/MISP/MISP/tree/728a39298af766321467636aa48a60ff29471158) | [3.0.2](https://github.com/MISP/MISP/blob/728a39298af766321467636aa48a60ff29471158/VERSION.json) | Available after migration and opt-in | Both Notes, the Opinion on N1 and all three outgoing Relationships from N2. |
+**If Review is missing**, check the installed revision as well as the setting. On 24 December 2026 the tag resolved to [`v3.0.2` at `316ebb14`](https://github.com/MISP/MISP/tree/316ebb14cc6af5c1dff134f94196f765f4d83c21). An earlier copy of the tag at [`3d47489`](https://github.com/MISP/MISP/tree/3d474892e77037c234e23d0b4bd9afac4cbd884a) also displayed 3.0.2 but lacked the tab. Its Lydora export included two reverse references on Attributes and omitted the link to the earlier Note. Update that installation before repeating the test.
 
-The [version correction](https://github.com/MISP/MISP/commit/3d474892e77037c234e23d0b4bd9afac4cbd884a) moved the release from [`c324d48`](https://github.com/MISP/MISP/tree/c324d48a5625631bc7854810b2375446f08a1813), which displayed 3.0.1, to `3d47489`. Only `VERSION.json` changed. We repeated the imports, read-only searches and Lydora export on the corrected tag and captured the Objects tab there.
+**Test provenance.** The current tag and [`728a392`](https://github.com/MISP/MISP/tree/728a39298af766321467636aa48a60ff29471158), used for the live checks and all screenshots on 23 December, share Git tree `747a2f28aef3f54e2e673deb2b1bb183a809db80`. This covers all tracked files and pinned submodule revisions. To verify the match in a MISP clone containing both commits, run `git diff --exit-code 728a392 316ebb14`.
 
-Both checkouts pin the same revisions of the four libraries below under `app/files`. Administrators can update them independently. A bundled definition still needs to be loaded into the instance before analysts can select it.
+The release pins the following libraries under `app/files`. Administrators can update them independently. Load the bundled definitions into the instance before selecting them in the interface.
 
 | Library | Pinned revision | Coverage of these exercises |
 | --- | --- | --- |
@@ -30,7 +29,7 @@ Both checkouts pin the same revisions of the four libraries below under `app/fil
 | Galaxy | [5b0c8b8](https://github.com/MISP/misp-galaxy/tree/5b0c8b8b546c12076e38c988ef0dddb84fd5031f/clusters) | Includes the `fimi-ims` catalogue with Rokh Solis. |
 | Event templates | [9ed997a](https://github.com/MISP/misp-event-templates/tree/9ed997a05d2db71c93c2c37f832e2859eb1c5f8d/templates) | Load the [FIMI incident review form](https://github.com/MISP/misp-event-templates/blob/6840e147b2f912d1179e68740a06a7553772d5cb/templates/fimi-incident-review/definition.json) separately or use its prompts in an Event Report. |
 
-The Galaxy entries, intake form and exposure taxonomy are optional for the public-report Events. On both revisions the [catalogue updater](https://github.com/MISP/MISP/blob/3d474892e77037c234e23d0b4bd9afac4cbd884a/app/Model/Taxonomy.php#L63-L73) skips taxonomies restricted to Attributes. We tested exact searches for imported tags. Availability in a menu is a separate check.
+The Galaxy entries, intake form and exposure taxonomy are optional for the public-report Events. The [catalogue updater](https://github.com/MISP/MISP/blob/316ebb14cc6af5c1dff134f94196f765f4d83c21/app/Model/Taxonomy.php#L63-L73) skips taxonomies restricted to Attributes. We tested exact searches for imported tags. Availability in a menu is a separate check.
 
 ## Follow the Lydora correction
 
@@ -40,11 +39,11 @@ In the [synthetic Event](https://github.com/MISP/misp-book/blob/1764dfc99cd5f7fb
 2. Find the correction (N2). It has a `supersedes` Relationship to N1 and two `supported-by` Relationships to the archived extract (C1) and the joint desk’s confirmation (R3).
 3. Compare each link’s UUID, direction, verb and typed endpoints. A count of three alone can hide a change of source.
 
-For Event JSON, [MISP #11440](https://github.com/MISP/MISP/pull/11440) merged into [`develop` at e22d39b](https://github.com/MISP/MISP/commit/e22d39b7b2b873308b9937c0ed74727841eb5421). Check that the sending instance includes the change and request Analyst Data with `includeAnalystData` when using `/events/restSearch`. The [merged implementation](https://github.com/MISP/MISP/commit/631a4a71fb644cdc16f1a8f62edc79bdce16000c) follows Analyst Data replies by source type and UUID. A returned Relationship can refer to a target outside the export. Resolve both endpoints in the recipient’s copy and flag any missing evidence. The reported two-instance test recovered all six records after reimport. The [Table 4 experiment](#reproduce-table-4) tests PyMISP and STIX separately without a MISP server.
+Request Analyst Data with `includeAnalystData` when using `/events/restSearch`. In the live check, MISP returned both Notes, the Opinion on N1 and the three outgoing Relationships from N2. [MISP #11440](https://github.com/MISP/MISP/pull/11440) also reports a two-instance test that recovered all six records after reimport. A Relationship can refer to a target outside the export. Resolve both endpoints in the recipient’s copy and flag missing evidence. The [Table 4 experiment](#reproduce-table-4) tests PyMISP and STIX separately without a MISP server.
 
 ### Review work within your organisation
 
-The [Review tab](screenshots/review.md) is in MISP [`develop` at 728a392](https://github.com/MISP/MISP/commit/728a39298af766321467636aa48a60ff29471158) (version file 3.0.2). Use this commit to reproduce the checks. The version number alone does not identify the tested code. After applying the database migrations, enable `MISP.event_evidence_review` in Server Settings. It defaults to off.
+Open the [Review tab](screenshots/review.md) on the Event. A user with permission to add records can mark a visible record reviewed. A read-only colleague in the same organisation can follow the discussion and see the shared counts.
 
 In Lydora, select **All** in the **Note** row. Open N1 and read the Opinion, then choose **Mark as reviewed**. The tab advances to N2. Follow **Earlier versions** to see why the first assessment was disputed. The mark records that your organisation examined N1 on this instance. It conveys no agreement and stays out of exports and synchronisation.
 
@@ -83,7 +82,7 @@ Follow J1’s three `cites` Object References. All three lead to material in the
 
 ![The MISP Objects tab showing the three outgoing citations from the reviewing analyst’s judgment](screenshots/citations.png)
 
-We loaded the bundled Object templates and imported both unpublished Events with `POST /events/add` on [`v3.0.2` at `3d47489`](https://github.com/MISP/MISP/tree/3d474892e77037c234e23d0b4bd9afac4cbd884a). A Read Only account in the same organisation retrieved each Event through `GET /events/view/{uuid}` and `POST /events/restSearch` with JSON output and an Event ID filter. We repeated the retrievals and exact Attribute searches on [`develop` at `728a392`](https://github.com/MISP/MISP/tree/728a39298af766321467636aa48a60ff29471158). Both builds gave the results below. The [Objects screenshots](screenshots/README.md) show the release. The [Review screenshots](screenshots/review.md) show the development build.
+We loaded the bundled Object templates and imported both unpublished Events with `POST /events/add`. A read-only account in the same organisation retrieved each Event through `GET /events/view/{uuid}` and `POST /events/restSearch` with JSON output and an Event ID filter. The [Objects screenshots](screenshots/README.md) show how the judgment cites the statement and findings. The [Review screenshots](screenshots/review.md) show the status of the finding and its fields.
 
 | Event | Objects | Attributes including Object fields | Directed Object References | Tags on Attributes |
 | --- | ---: | ---: | ---: | ---: |
@@ -138,9 +137,9 @@ compare(source, json.loads(loaded.to_json()))
 PY
 ~~~
 
-The PyMISP round trip and read-only retrievals on both `3d47489` and `728a392` matched eight Objects, 40 Attributes, ten directed references and the five tags on F4, J3 and J4. All Attributes have IDS use and correlation disabled. The same read-only account used for the Mueller examples found only F4 for `established` and no matches for `not-established`, `no-determination` or `refuted`.
+The PyMISP round trip and read-only retrievals on the same instance matched eight Objects, 40 Attributes, ten directed references and the five tags on F4, J3 and J4. All Attributes have IDS use and correlation disabled. The same read-only account used for the Mueller examples found only F4 for `established` and no matches for `not-established`, `no-determination` or `refuted`.
 
-To repeat the server check, use either checkout from the Mueller test. Import the file as an unpublished, organisation-only Event on a private training instance. Before any local enrichment, compare a single JSON export with `python3 experiments/compare_event.py examples/rokh-solis.json /path/to/rokh-solis-export.json`.
+To repeat the server check, use the MISP 3.0.2 revision listed above. Import the file as an unpublished, organisation-only Event on a private training instance. Before any local enrichment, compare a single JSON export with `python3 experiments/compare_event.py examples/rokh-solis.json /path/to/rokh-solis-export.json`.
 
 ## Build the paper
 
