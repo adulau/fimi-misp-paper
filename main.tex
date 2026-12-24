@@ -411,9 +411,19 @@ A handover can legitimately be incomplete. Where permitted, explain that the rec
 \subsection{Limits of the evidence}
 The Mueller and Rokh Solis exercises encode public reports. We did not independently verify their underlying evidence. The Lydora fixture contains one correction, two source Attributes and a single dissent. It cannot evaluate competing revisions, cross-event access, translation quality, source independence in the field or the validity of an attribution. Table~4 reports deterministic checks on one graph. It gives no estimate of a failure rate. The exercise also leaves open how much extra documentation analysts can sustain.
 
-\newpage
 \section{Future work}
-The next question is whether a second desk can use the records to reach a defensible assessment under time pressure. We propose four tests, starting with the handover in Figure~1.
+\subsection{Questions for the standards committees}
+Lydora could serve as a shared test case (Figure~1). Can a recipient trace the correction to its sources and identify the assessment the reviewer disputed (Table~4)?
+
+\lead{\href{https://www.misp-standard.org/committee/}{MISP Standard Committee}.}
+We propose adding two examples to the \href{https://www.misp-standard.org/rfc/misp-standard-core.html\#name-analyst-data}{Analyst Data section of the core format}~\cite{formats}. One would list the Opinion at Event level and the other would nest it under N1. Both should identify N1 as its subject. Importers should also preserve the type and UUID of each endpoint of the three Event-level Relationships. All three originate on N2.
+
+\lead{\href{https://www.oasis-open.org/committees/cti/}{OASIS Cyber Threat Intelligence Technical Committee}.}
+Could its \href{https://www.oasis-open.org/committees/tc_home.php?wg_abbrev=cti-stix}{STIX Subcommittee} propose an \href{https://docs.oasis-open.org/cti/stix-2.1-interop/v1.0/stix-2.1-interop-v1.0.html}{interoperability test} that preserves all three directed Relationships and uses the Opinion's \code{object\_refs} to identify the original Note N1? STIX 2.1 defines five agreement levels~\cite[Sections~4.15, 5.1 and 10.18]{stix}. A mapping example should explain how to retain the original score of 15 or report the loss of precision.
+
+\newpage
+\subsection{Four studies of the analyst workflow}
+Beyond testing the exchange format, we would examine how a second desk uses the records to reach a defensible assessment under time pressure.
 
 \subsection{Can analysts recognise a shared source?}
 In one version of Lydora, two outlets use the same capture. In a second, each independently captures the notice. In a third, the origin remains unknown. For each version, independent teams would prepare a narrative handover and a MISP Event from the same material. Randomly assign each recipient one version in one format.
