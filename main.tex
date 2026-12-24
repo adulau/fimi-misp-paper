@@ -408,10 +408,26 @@ Begin with an unpublished, organisation-only Event. Keep publication URLs out of
 
 A handover can legitimately be incomplete. Where permitted, explain that the recipient cannot inspect a source and qualify the assessment accordingly. If even the existence of a source is sensitive, use an approved summary or withhold the judgment. Never create an apparently independent public source merely to replace a restricted one.
 
-\subsection{Limits and evaluation}
+\subsection{Limits of the evidence}
 The Mueller and Rokh Solis exercises encode public reports. We did not independently verify their underlying evidence. The Lydora fixture contains one correction, two source Attributes and a single dissent. It cannot evaluate competing revisions, cross-event access, translation quality, source independence in the field or the validity of an attribution. Table~4 reports deterministic checks on one graph. It gives no estimate of a failure rate. The exercise also leaves open how much extra documentation analysts can sustain.
 
-A field evaluation could give independent teams the same cases with repeated reporting, disputed origins and restricted sources. Compare ordinary narrative handovers with the structured workflow. Measure correct recovery of the current judgment, provenance and dissent, erroneous claims of independence, completion time and unintended disclosure. Report disagreements separately for ambiguous cases.
+\newpage
+\section{Future work}
+The next question is whether a second desk can use the records to reach a defensible assessment under time pressure. We propose four tests, starting with the handover in Figure~1.
+
+\subsection{Can analysts recognise a shared source?}
+In one version of Lydora, two outlets use the same capture. In a second, each independently captures the notice. In a third, the origin remains unknown. For each version, independent teams would prepare a narrative handover and a MISP Event from the same material. Randomly assign each recipient one version in one format.
+
+Ask recipients how many independent captures they can establish, which assessment the reviewer disputed and whether the evidence identifies the issuer. Score each answer against the evidence available to that recipient. Report false claims of independence separately from cases where an analyst missed genuine corroboration. Measure time spent preparing and interpreting each handover, and record disagreements on ambiguous cases.
+
+\subsection{What survives a restricted exchange?}
+Extend the Lydora example with competing corrections and a supporting record in another Event. Give two recipient organisations different access to that record. For each, specify in advance which records and links may be disclosed. Repeat the exchange through native MISP JSON and the STIX conversion in Table~4. Check each Relationship's direction and endpoints and the subject of each Opinion. Report missing permitted links and unintended disclosures separately. A recipient who cannot inspect a source should be able to qualify the assessment without learning protected details.
+
+\subsection{Can teams compare incidents across framework revisions?}
+Suppose a future DISARM revision divides one technique into two. Ask analysts to revisit earlier cases using only the evidence available when each case was recorded. Preserve the original identifier and definition alongside each proposed mapping. Measure how often the evidence supports a unique mapping and how often the choice remains unresolved. Recalculate incident counts under both definitions to show how much apparent change the classification alone can produce.
+
+\subsection{Which records need another look?}
+In a larger Event, correct a date in a report cited by several judgments. The correction could reverse the order of two publications while leaving a finding about their wording intact. Compare the current Review queue with a prototype that also lists judgments linked to the revised report. Measure how often reviewers catch the change in chronology, how often they alter an unaffected finding and how long the review takes.
 
 \section{Conclusion}
 MISP 3.0.2 and the cited libraries support a complete FIMI and disinformation analysis workflow from intake through assessment, review, correction and handover. In Lydora, an authorised recipient can trace two publications to one capture, read the objection to the first assessment and inspect the correction. The same approach distinguishes a public finding from an analyst's interpretation in the Mueller case and coordinated activity from electoral effect in Rokh Solis. For handover, check the export on the installed build and resolve the links on receipt. The tested STIX conversion loses them.
