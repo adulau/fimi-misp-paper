@@ -1,8 +1,8 @@
 # Reviewing the Mueller exercises in MISP
 
-A read-only analyst in the importing organisation opened both unpublished Events in Chromium on 23 December 2026. These captures show the MISP 3.0.2 release, [`v3.0.2` at `3d47489`](https://github.com/MISP/MISP/tree/3d474892e77037c234e23d0b4bd9afac4cbd884a), with the standard logo. Relative times refer to the training import. The report dates are in the records.
+A read-only analyst in the importing organisation opened both unpublished Events in Chromium on 23 December 2026. Relative times refer to the training import. The report dates are in the records.
 
-The [Review walkthrough](review.md) uses [`develop` at `728a392`](https://github.com/MISP/MISP/tree/728a39298af766321467636aa48a60ff29471158). The [installation comparison](../README.md#check-the-installation-before-reproducing-the-examples) explains why two builds displaying 3.0.2 show different Event tabs.
+These screenshots and the [Review walkthrough](review.md) come from [`728a392`](https://github.com/MISP/MISP/tree/728a39298af766321467636aa48a60ff29471158), which has the same source tree as MISP 3.0.2 ([`v3.0.2` at `316ebb14`](https://github.com/MISP/MISP/tree/316ebb14cc6af5c1dff134f94196f765f4d83c21)). The tab is visible because the administrator [enabled Review](../README.md#check-the-installation-before-reproducing-the-examples).
 
 ## Volume I · Follow the citations
 
