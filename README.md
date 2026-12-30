@@ -1,5 +1,7 @@
 # Analysing foreign information manipulation and interference (FIMI) and disinformation with MISP
 
+[arXiv:2612.44631](https://arxiv.org/abs/2612.44631) · [LaTeX source](main.tex) · [Cite this paper](#cite-this-paper)
+
 *Preprint intended for presentation at FIRST CON 2027.*
 
 **Alexandre Dulaunoy** and **Cédric Bonhomme** · CIRCL, Luxembourg
@@ -8,7 +10,7 @@
 
 MISP is an open-source platform for collecting, analysing and sharing threat intelligence. An analyst starts with an **Event**, a case file. The MISP standard describes how to exchange it in JSON. A partner can use stable identifiers to follow a correction back to the original assessment and the evidence it cites.
 
-The [paper](main.tex) shows how MISP 3.0.2 and its data libraries support a complete workflow for foreign information manipulation and interference (FIMI) and disinformation analysis. In the fictional Lydora case, two outlets reproduce one archived notice. The desk can document that shared origin, retain a reviewer's dissent, track unfinished work locally and hand the corrected assessment to an authorised recipient.
+The paper shows how MISP 3.0.2 and its data libraries support a complete workflow for foreign information manipulation and interference (FIMI) and disinformation analysis. In the fictional Lydora case, two outlets reproduce one archived notice. The desk can document that shared origin, retain a reviewer's dissent, track unfinished work locally and hand the corrected assessment to an authorised recipient.
 
 **New to MISP?** Start with section 2 for a record from the case in JSON. Table 5 in section 10 connects seven questions from collection through handover to the relevant MISP features. The Mueller and [Rokh Solis](#explore-rokh-solis) exercises use public reports. Section 9 explains why the tested STIX conversion loses links that MISP 3.0.2 preserves in native Event JSON.
 
@@ -177,6 +179,17 @@ The reports compare link UUIDs, both typed endpoints and verbs. They also check 
 
 The [historical outputs](experiments/results/historical) and [original reproduction instructions](https://github.com/adulau/fimi-misp-paper/blob/fc200b67f8ca856d6229a03affda9c52de4df409/README.md#reproduce-table-4) preserve the earlier converter experiment. The current paper and `make check` use the released converter only.
 
-## Before arXiv submission
+## Cite this paper
 
-Confirm the final metadata and disclosures, select CC BY 4.0 in the arXiv submission form, recheck the cited software revisions and rebuild the archive. This repository does not submit to arXiv.
+Alexandre Dulaunoy and Cédric Bonhomme (2026). *Analysing foreign information manipulation and interference (FIMI) and disinformation with MISP*. [arXiv:2612.44631](https://arxiv.org/abs/2612.44631).
+
+```bibtex
+@misc{dulaunoy2026fimi,
+  author        = {Dulaunoy, Alexandre and Bonhomme, Cédric},
+  title         = {Analysing foreign information manipulation and interference ({FIMI}) and disinformation with {MISP}},
+  year          = {2026},
+  eprint        = {2612.44631},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2612.44631}
+}
+```
